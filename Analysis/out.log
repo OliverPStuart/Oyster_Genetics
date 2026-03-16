@@ -1,0 +1,13 @@
+
+VCFtools - 0.1.16
+(C) Adam Auton and Anthony Marcketta 2009
+
+Parameters as interpreted:
+	--vcf Variants/MI_2023_all_data.vcf
+	--missing-indv
+	--out Analysis/out
+
+After filtering, kept 1139 out of 1139 Individuals
+Outputting Individual Missingness
+After filtering, kept 13163 out of a possible 13163 Sites
+Run Time = 1.00 seconds
