@@ -1,9 +1,13 @@
-*fna*
-*png
-*gff
-*faa
-*json*
-*html
-*vcf
-*xlsx
-*plink*
+# First, ignore everything
+*
+
+# Now, whitelist anything that's a directory
+!*/
+
+# For analysis folders, specify what kinds of files we're keeping
+!Scripts/*
+!Data/*
+!Variants/*
+
+vcf2phylip
+

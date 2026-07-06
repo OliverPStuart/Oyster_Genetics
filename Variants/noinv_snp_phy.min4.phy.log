@@ -1,0 +1,1418 @@
+IQ-TREE multicore version 2.4.0 for MacOS ARM 64-bit built Mar  8 2025
+Developed by Bui Quang Minh, Nguyen Lam Tung, Olga Chernomor, Heiko Schmidt,
+Dominik Schrempf, Michael Woodhams, Ly Trong Nhan, Thomas Wong
+
+Host:    Olivers-MacBook-Air.local (SSE4.2, 8 GB RAM)
+Command: /Users/ollie/Downloads/iqtree-2.4.0-macOS/bin/iqtree2 -T 4 -s noinv_snp_phy.min4.phy -st DNA -m GTR -B 1000
+Seed:    2032 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Thu Jul  2 16:44:01 2026
+Kernel:  SSE2 - 4 threads (8 CPU cores detected)
+
+Reading alignment file noinv_snp_phy.min4.phy ... Phylip format detected
+Alignment most likely contains protein sequences
+WARNING: Your specified sequence type is different from the detected one
+Alignment has 1104 sequences with 7571 columns, 7571 distinct patterns
+6923 parsimony-informative, 251 singleton sites, 397 constant sites
+           Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 0.0129979 secs using 245.6% CPU
+   1  C001L.CEL   27.24%    passed     74.17%
+   2  C001S.CEL   28.89%    passed     76.72%
+   3  C002L.CEL   27.43%    passed     47.49%
+   4  C002S.CEL   28.03%    passed     98.72%
+   5  C003L.CEL   28.38%    passed     81.04%
+   6  C003S.CEL   28.66%    passed     97.99%
+   7  C004L.CEL   28.71%    passed     71.96%
+   8  C004S.CEL   28.08%    passed     30.66%
+   9  C005L.CEL   28.57%    passed     66.83%
+  10  C005S.CEL   28.46%    passed     77.80%
+  11  C006L.CEL   29.02%    passed     93.01%
+  12  C006S.CEL   28.81%    passed     86.16%
+  13  C007L.CEL   28.65%    passed     76.29%
+  14  C007S.CEL   27.63%    passed     81.93%
+  15  C008L.CEL   28.11%    passed     65.88%
+  16  C008S.CEL   29.19%    passed     91.83%
+  17  C009L.CEL   28.99%    passed     92.29%
+  18  C009S.CEL   27.59%    passed     93.75%
+  19  C010L.CEL   27.17%    passed     53.86%
+  20  C010S.CEL   28.48%    passed     96.02%
+  21  C011L.CEL   28.23%    passed     96.73%
+  22  C011S.CEL   30.29%    passed     98.27%
+  23  C012L.CEL   28.70%    passed     67.24%
+  24  C012S.CEL   27.91%    passed     96.91%
+  25  C013L.CEL   28.20%    passed     71.69%
+  26  C013S.CEL   28.42%    passed     89.09%
+  27  C014L.CEL   27.50%    passed     93.89%
+  28  C014S.CEL   28.45%    passed     70.43%
+  29  C015L.CEL   28.17%    passed     82.74%
+  30  C015S.CEL   28.36%    passed     65.01%
+  31  C016L.CEL   27.78%    passed     86.20%
+  32  C016S.CEL   27.96%    passed     99.80%
+  33  C017L.CEL   28.83%    passed     80.20%
+  34  C018L.CEL   28.08%    passed     86.53%
+  35  C018S.CEL   27.95%    passed     39.34%
+  36  C019L.CEL   27.94%    passed     50.47%
+  37  C019S.CEL   27.82%    passed     43.06%
+  38  C020L.CEL   28.75%    passed     70.92%
+  39  C020S.CEL   27.88%    passed     83.32%
+  40  C021L.CEL   27.78%    passed     72.35%
+  41  C021S.CEL   29.06%    passed     90.10%
+  42  C022L.CEL   29.28%    passed     92.53%
+  43  C022S.CEL   27.70%    passed     92.20%
+  44  C023L.CEL   29.20%    passed     54.03%
+  45  C023S.CEL   28.70%    passed     81.75%
+  46  C024L.CEL   28.64%    passed     95.46%
+  47  C024S.CEL   28.19%    passed     95.24%
+  48  C025L.CEL   28.13%    passed     94.43%
+  49  C025S.CEL   27.63%    passed     47.46%
+  50  C026L.CEL   28.19%    passed     73.25%
+  51  C026S.CEL   27.72%    passed     87.47%
+  52  C027L.CEL   28.49%    passed     68.05%
+  53  C027S.CEL   28.44%    passed     91.52%
+  54  C028L.CEL   28.49%    passed     65.30%
+  55  C028S.CEL   28.82%    passed     34.94%
+  56  C029L.CEL   28.41%    passed     74.25%
+  57  C029S.CEL   29.08%    passed     99.08%
+  58  C031L.CEL   27.10%    passed     89.25%
+  59  C031S.CEL   29.05%    passed     81.87%
+  60  C032L.CEL   27.41%    passed     86.76%
+  61  C032S.CEL   28.12%    passed     97.30%
+  62  C033L.CEL   28.37%    passed     72.94%
+  63  C033S.CEL   28.60%    passed     93.48%
+  64  C034L.CEL   28.78%    passed     76.81%
+  65  C034S.CEL   28.27%    passed     75.57%
+  66  C035L.CEL   28.36%    passed     60.23%
+  67  C035S.CEL   27.80%    passed     86.22%
+  68  C036L.CEL   27.95%    passed     85.90%
+  69  C036S.CEL   28.52%    passed     43.41%
+  70  C037L.CEL   29.03%    passed     80.16%
+  71  C038L.CEL   28.46%    passed     68.92%
+  72  C038S.CEL   27.33%    passed     95.87%
+  73  C039L.CEL   28.57%    passed     92.50%
+  74  C039S.CEL   28.24%    passed     94.52%
+  75  C040L.CEL   27.94%    passed     34.59%
+  76  C040S.CEL   28.82%    passed     82.70%
+  77  C041L.CEL   28.60%    passed     86.91%
+  78  C041S.CEL   28.89%    passed     96.84%
+  79  C042L.CEL   28.65%    passed     84.07%
+  80  C042S.CEL   28.90%    passed     76.73%
+  81  C043L.CEL   27.57%    passed     82.05%
+  82  C043S.CEL   28.04%    passed     98.42%
+  83  C044L.CEL   29.07%    passed     56.76%
+  84  C045L.CEL   27.87%    passed     75.32%
+  85  C045S.CEL   28.07%    passed     99.77%
+  86  C046L.CEL   27.53%    passed     81.26%
+  87  C046S.CEL   27.61%    passed     93.54%
+  88  C047L.CEL   28.48%    passed     92.53%
+  89  C047S.CEL   28.68%    passed     96.35%
+  90  C048L.CEL   28.07%    passed     92.57%
+  91  C048S.CEL   29.64%    passed     76.21%
+  92  C049L.CEL   28.79%    passed     87.47%
+  93  C049S.CEL   27.86%    passed     64.68%
+  94  C050L.CEL   28.00%    passed     57.80%
+  95  C050S.CEL   29.05%    passed     64.56%
+  96  C051L.CEL   27.25%    passed     60.91%
+  97  C051S.CEL   28.56%    passed     90.21%
+  98  C052L.CEL   28.40%    passed     95.95%
+  99  C052S.CEL   28.75%    passed     54.47%
+ 100  C053L.CEL   28.74%    passed     71.75%
+ 101  C053S.CEL   27.82%    passed     62.42%
+ 102  C054L.CEL   28.90%    passed     80.55%
+ 103  C054S.CEL   28.09%    passed     95.83%
+ 104  C055L.CEL   28.89%    passed     84.63%
+ 105  C055S.CEL   29.11%    passed     55.32%
+ 106  C056L.CEL   28.23%    passed     30.51%
+ 107  C056S.CEL   29.15%    passed     81.31%
+ 108  C057L.CEL   28.48%    passed     53.13%
+ 109  C057S.CEL   27.79%    passed     47.23%
+ 110  C058L.CEL   28.73%    passed     88.59%
+ 111  C058S.CEL   27.17%    passed     81.76%
+ 112  C059L.CEL   29.11%    passed     93.86%
+ 113  C059S.CEL   27.10%    passed     35.10%
+ 114  C060L.CEL   27.92%    passed     29.43%
+ 115  C060S.CEL   27.46%    passed     95.94%
+ 116  C061L.CEL   28.32%    passed     98.75%
+ 117  C061S.CEL   27.70%    passed     86.92%
+ 118  C062L.CEL   28.82%    passed     50.70%
+ 119  C062S.CEL   28.41%    passed     99.02%
+ 120  C063L.CEL   28.66%    passed     50.59%
+ 121  C063S.CEL   30.30%    passed     94.06%
+ 122  C064L.CEL   28.78%    passed     46.73%
+ 123  C064S.CEL   27.88%    passed     64.19%
+ 124  C065L.CEL   27.95%    passed     62.71%
+ 125  C065S.CEL   27.59%    passed     55.42%
+ 126  C066L.CEL   28.79%    passed     90.95%
+ 127  C066S.CEL   28.09%    passed     60.89%
+ 128  C067L.CEL   27.84%    passed     83.80%
+ 129  C068L.CEL   28.13%    passed     76.19%
+ 130  C068S.CEL   28.61%    passed     61.36%
+ 131  C069L.CEL   27.86%    passed     90.55%
+ 132  C069S.CEL   28.11%    passed     67.12%
+ 133  C070L.CEL   28.52%    passed     41.96%
+ 134  C070S.CEL   29.92%    passed     53.99%
+ 135  C071L.CEL   28.35%    passed     72.95%
+ 136  C071S.CEL   27.82%    passed     67.07%
+ 137  C072L.CEL   27.68%    passed     53.14%
+ 138  C073L.CEL   27.99%    passed     90.32%
+ 139  C073S.CEL   28.33%    passed     77.12%
+ 140  C074L.CEL   27.49%    passed     97.93%
+ 141  C074S.CEL   28.35%    passed     67.27%
+ 142  C075L.CEL   28.19%    passed     94.70%
+ 143  C075S.CEL   28.89%    passed     51.73%
+ 144  C076L.CEL   28.57%    passed     99.23%
+ 145  C076S.CEL   28.60%    passed     80.38%
+ 146  C077L.CEL   28.23%    passed     99.86%
+ 147  C077S.CEL   27.75%    passed     83.98%
+ 148  C078L.CEL   28.38%    passed     45.84%
+ 149  C078S.CEL   28.21%    passed     86.37%
+ 150  C079L.CEL   27.95%    passed     76.53%
+ 151  C079S.CEL   28.20%    passed     99.41%
+ 152  C080L.CEL   27.45%    passed     95.65%
+ 153  C080S.CEL   27.61%    passed     84.10%
+ 154  C081S.CEL   28.25%    passed     97.05%
+ 155  C082L.CEL   30.09%    passed     97.57%
+ 156  C082S.CEL   27.17%    passed     73.56%
+ 157  C083L.CEL   26.93%    passed     99.68%
+ 158  C083S.CEL   28.20%    passed     97.30%
+ 159  C084L.CEL   28.08%    passed     71.11%
+ 160  C084S.CEL   27.96%    passed     78.24%
+ 161  C085L.CEL   28.11%    passed     96.02%
+ 162  C085S.CEL   28.64%    passed     84.34%
+ 163  C086L.CEL   28.44%    passed     98.60%
+ 164  C086S.CEL   27.08%    passed     80.90%
+ 165  C087L.CEL   29.39%    passed     28.55%
+ 166  C087S.CEL   28.46%    passed     91.74%
+ 167  C088L.CEL   30.93%    passed     40.36%
+ 168  C088S.CEL   27.90%    passed     42.74%
+ 169  C089L.CEL   28.40%    passed     51.92%
+ 170  C089S.CEL   28.15%    passed     74.74%
+ 171  C090L.CEL   28.01%    passed     82.45%
+ 172  C090S.CEL   28.16%    passed     94.95%
+ 173  C091L.CEL   27.87%    passed     78.56%
+ 174  C092L.CEL   28.11%    passed     71.48%
+ 175  C092S.CEL   28.98%    passed     17.91%
+ 176  C093L.CEL   29.38%    passed     64.69%
+ 177  C093S.CEL   28.38%    passed     91.15%
+ 178  C094L.CEL   27.96%    passed     76.96%
+ 179  C094S.CEL   27.84%    passed     97.47%
+ 180  C095L.CEL   27.22%    passed     88.27%
+ 181  C095S.CEL   27.87%    passed     99.72%
+ 182  C096L.CEL   28.42%    passed     83.44%
+ 183  C096S.CEL   27.58%    passed     91.61%
+ 184  C097S.CEL   27.54%    passed     71.15%
+ 185  C098L.CEL   27.76%    passed     99.23%
+ 186  C098S.CEL   27.92%    passed     88.06%
+ 187  C099L.CEL   29.15%    passed     26.09%
+ 188  C099S.CEL   28.27%    passed     67.27%
+ 189  C100L.CEL   28.62%    passed     72.36%
+ 190  C100S.CEL   29.01%    passed     97.45%
+ 191  G001L.CEL   29.15%    passed     91.71%
+ 192  G001S.CEL   28.23%    passed     82.21%
+ 193  G002L.CEL   28.66%    passed     76.61%
+ 194  G002S.CEL   28.29%    passed     84.03%
+ 195  G003L.CEL   28.68%    passed     43.91%
+ 196  G003S.CEL   28.13%    passed     82.87%
+ 197  G004L.CEL   29.07%    passed     57.32%
+ 198  G004S.CEL   28.07%    passed     62.64%
+ 199  G005L.CEL   28.03%    passed     71.79%
+ 200  G005S.CEL   28.44%    passed     85.11%
+ 201  G006L.CEL   28.49%    passed     96.99%
+ 202  G006S.CEL   27.53%    passed     91.43%
+ 203  G007L.CEL   28.45%    passed     20.72%
+ 204  G007S.CEL   28.58%    passed     31.53%
+ 205  G008L.CEL   28.40%    passed     40.53%
+ 206  G008S.CEL   27.95%    passed     93.58%
+ 207  G009L.CEL   28.25%    passed     82.30%
+ 208  G009S.CEL   27.84%    passed     80.69%
+ 209  G010L.CEL   27.88%    passed     92.30%
+ 210  G010S.CEL   29.05%    passed     48.38%
+ 211  G011L.CEL   28.61%    passed     92.71%
+ 212  G011S.CEL   27.50%    passed     65.42%
+ 213  G012L.CEL   29.32%    passed     79.47%
+ 214  G012S.CEL   27.99%    passed     92.53%
+ 215  G013L.CEL   27.46%    passed     90.93%
+ 216  G013S.CEL   27.55%    passed     69.30%
+ 217  G014L.CEL   28.04%    passed     89.54%
+ 218  G014S.CEL   28.74%    passed     50.83%
+ 219  G015L.CEL   28.21%    passed     90.56%
+ 220  G015S.CEL   28.31%    passed     89.48%
+ 221  G016L.CEL   28.95%    passed     86.58%
+ 222  G016S.CEL   28.08%    passed     77.93%
+ 223  G017L.CEL   28.53%    passed     97.88%
+ 224  G017S.CEL   27.20%    passed     89.33%
+ 225  G018L.CEL   27.80%    passed     34.34%
+ 226  G018S.CEL   28.38%    passed     96.94%
+ 227  G019S.CEL   28.58%    passed     59.31%
+ 228  G020L.CEL   28.35%    passed     95.44%
+ 229  G020S.CEL   28.12%    passed     75.12%
+ 230  G021L.CEL   28.25%    passed     84.69%
+ 231  G021S.CEL   28.73%    passed     67.25%
+ 232  G022L.CEL   28.24%    passed     82.04%
+ 233  G022S.CEL   27.59%    passed     59.83%
+ 234  G023L.CEL   28.44%    passed     64.77%
+ 235  G023S.CEL   28.75%    passed     75.25%
+ 236  G024L.CEL   27.94%    passed     98.89%
+ 237  G024S.CEL   27.74%    passed     84.06%
+ 238  G025L.CEL   28.20%    passed     73.66%
+ 239  G025S.CEL   28.60%    passed     97.44%
+ 240  G026L.CEL   27.37%    passed     99.79%
+ 241  G026S.CEL   27.67%    passed     89.50%
+ 242  G027L.CEL   27.28%    passed     73.27%
+ 243  G027S.CEL   28.52%    passed     96.61%
+ 244  G028L.CEL   28.31%    passed     84.22%
+ 245  G028S.CEL   29.27%    passed     77.50%
+ 246  G029S.CEL   29.06%    passed     92.89%
+ 247  G030L.CEL   26.63%    passed     74.46%
+ 248  G030S.CEL   28.01%    passed     83.24%
+ 249  G031L.CEL   27.67%    passed     99.79%
+ 250  G032L.CEL   27.47%    passed     78.96%
+ 251  G032S.CEL   27.75%    passed     43.70%
+ 252  G033L.CEL   27.92%    passed     45.07%
+ 253  G033S.CEL   27.82%    passed     96.94%
+ 254  G034L.CEL   28.11%    passed     50.02%
+ 255  G034S.CEL   28.36%    passed     95.56%
+ 256  G035L.CEL   27.59%    passed     97.21%
+ 257  G035S.CEL   27.86%    passed     40.74%
+ 258  G036L.CEL   27.70%    passed     90.58%
+ 259  G036S.CEL   28.53%    passed     18.96%
+ 260  G037L.CEL   28.36%    passed     76.17%
+ 261  G037S.CEL   29.26%    passed     92.35%
+ 262  G038L.CEL   28.35%    passed     39.32%
+ 263  G038S.CEL   27.84%    passed     55.88%
+ 264  G039L.CEL   28.09%    passed     98.83%
+ 265  G039S.CEL   28.64%    passed     83.30%
+ 266  G040L.CEL   28.42%    passed     78.13%
+ 267  G040S.CEL   28.32%    passed     95.73%
+ 268  G041L.CEL   27.95%    passed     60.59%
+ 269  G041S.CEL   28.82%    passed     81.70%
+ 270  G042L.CEL   26.77%    passed     98.46%
+ 271  G042S.CEL   28.15%    passed     98.51%
+ 272  G043L.CEL   28.73%    passed     68.39%
+ 273  G043S.CEL   28.50%    passed     89.17%
+ 274  G044L.CEL   29.32%    passed     37.50%
+ 275  G045L.CEL   28.07%    passed     99.76%
+ 276  G046L.CEL   28.08%    passed     97.09%
+ 277  G046S.CEL   27.84%    passed     60.16%
+ 278  G047L.CEL   30.34%    passed      8.88%
+ 279  G047S.CEL   28.56%    passed     77.43%
+ 280  G048L.CEL   28.13%    passed     90.04%
+ 281  G048S.CEL   28.11%    passed     76.85%
+ 282  G049L.CEL   28.45%    passed     94.62%
+ 283  G049S.CEL   27.75%    passed     96.94%
+ 284  G050L.CEL   27.95%    passed     66.72%
+ 285  G050S.CEL   27.34%    passed     93.95%
+ 286  G051L.CEL   27.67%    passed     84.74%
+ 287  G051S.CEL   28.62%    passed     88.01%
+ 288  G052L.CEL   28.48%    passed     78.55%
+ 289  G052S.CEL   28.07%    passed     86.12%
+ 290  G053L.CEL   27.72%    passed     90.80%
+ 291  G053S.CEL   28.24%    passed     51.13%
+ 292  G054L.CEL   28.78%    passed     69.82%
+ 293  G054S.CEL   28.27%    passed     87.51%
+ 294  G055L.CEL   27.42%    passed     83.40%
+ 295  G055S.CEL   28.77%    passed     76.02%
+ 296  G056L.CEL   27.83%    passed     96.54%
+ 297  G056S.CEL   28.65%    passed     28.35%
+ 298  G057L.CEL   27.78%    passed     56.68%
+ 299  G058L.CEL   28.20%    passed     93.91%
+ 300  G058S.CEL   28.27%    passed     97.09%
+ 301  G059L.CEL   28.35%    passed     57.17%
+ 302  G059S.CEL   28.50%    passed     77.55%
+ 303  G060L.CEL   28.15%    passed     82.21%
+ 304  G060S.CEL   28.31%    passed     94.79%
+ 305  G061L.CEL   27.87%    passed     94.81%
+ 306  G061S.CEL   28.64%    passed     82.55%
+ 307  G062L.CEL   27.87%    passed     89.40%
+ 308  G062S.CEL   27.80%    passed     75.32%
+ 309  G063L.CEL   27.20%    passed     81.20%
+ 310  G063S.CEL   28.70%    passed     61.06%
+ 311  G064L.CEL   28.03%    passed     70.08%
+ 312  G064S.CEL   28.58%    passed     84.67%
+ 313  G065L.CEL   30.19%    passed     99.68%
+ 314  G065S.CEL   27.61%    passed     79.60%
+ 315  G066L.CEL   28.37%    passed     58.03%
+ 316  G066S.CEL   28.33%    passed     82.84%
+ 317  G067L.CEL   28.42%    passed     98.97%
+ 318  G067S.CEL   28.08%    passed     91.82%
+ 319  G068L.CEL   28.68%    passed     81.20%
+ 320  G069L.CEL   27.24%    passed     61.04%
+ 321  G069S.CEL   28.32%    passed     98.39%
+ 322  G070L.CEL   28.28%    passed     52.40%
+ 323  G070S.CEL   28.93%    passed     98.94%
+ 324  G071L.CEL   28.23%    passed     66.98%
+ 325  G071S.CEL   26.26%    passed     97.06%
+ 326  G072L.CEL   27.91%    passed     98.50%
+ 327  G072S.CEL   28.09%    passed     98.47%
+ 328  G073L.CEL   27.98%    passed     98.18%
+ 329  G073S.CEL   28.36%    passed     88.91%
+ 330  G074L.CEL   28.37%    passed     97.76%
+ 331  G074S.CEL   28.25%    passed     62.53%
+ 332  G075L.CEL   28.54%    passed     94.08%
+ 333  G075S.CEL   28.46%    passed     77.10%
+ 334  G076L.CEL   27.88%    passed     61.46%
+ 335  G076S.CEL   28.00%    passed     93.77%
+ 336  G077L.CEL   28.29%    passed     95.88%
+ 337  G077S.CEL   27.41%    passed     63.61%
+ 338  G078L.CEL   27.79%    passed     73.15%
+ 339  G078S.CEL   27.59%    passed     63.57%
+ 340  G079L.CEL   28.62%    passed     57.48%
+ 341  G079S.CEL   28.54%    passed     89.76%
+ 342  G080L.CEL   28.20%    passed     91.68%
+ 343  G080S.CEL   27.66%    passed     96.07%
+ 344  G081L.CEL   27.51%    passed     89.08%
+ 345  G081S.CEL   27.66%    passed     93.62%
+ 346  G082L.CEL   28.25%    passed     58.31%
+ 347  G082S.CEL   28.36%    passed     58.36%
+ 348  G083L.CEL   28.20%    passed     80.82%
+ 349  G083S.CEL   28.90%    passed     89.08%
+ 350  G084L.CEL   28.70%    passed     67.70%
+ 351  G084S.CEL   27.70%    passed     99.78%
+ 352  G085L.CEL   27.28%    passed     25.10%
+ 353  G086S.CEL   28.12%    passed     70.36%
+ 354  G087L.CEL   28.20%    passed     74.38%
+ 355  G087S.CEL   28.49%    passed     90.37%
+ 356  G088L.CEL   29.18%    passed     71.34%
+ 357  G088S.CEL   27.53%    passed     70.33%
+ 358  G089L.CEL   29.51%    passed     67.20%
+ 359  G089S.CEL   28.46%    passed     90.34%
+ 360  G090L.CEL   26.98%    passed     86.84%
+ 361  G090S.CEL   28.33%    passed     80.94%
+ 362  G091L.CEL   27.91%    passed     94.29%
+ 363  G092L.CEL   27.70%    passed     73.58%
+ 364  G092S.CEL   28.69%    passed     83.68%
+ 365  G093L.CEL   27.95%    passed     18.37%
+ 366  G093S.CEL   28.38%    passed     95.93%
+ 367  G094L.CEL   28.09%    passed     84.02%
+ 368  G094S.CEL   30.21%    passed     82.69%
+ 369  G095L.CEL   28.57%    passed     79.00%
+ 370  G095S.CEL   28.24%    passed     60.74%
+ 371  G096L.CEL   27.84%    passed     69.37%
+ 372  G096S.CEL   28.04%    passed     51.26%
+ 373  G097S.CEL   27.67%    passed     66.19%
+ 374  G098L.CEL   28.16%    passed     69.62%
+ 375  G098S.CEL   27.70%    passed     49.21%
+ 376  G099L.CEL   28.37%    passed     76.91%
+ 377  G099S.CEL   28.46%    passed     70.90%
+ 378  G100L.CEL   27.80%    passed     43.03%
+ 379  G100S.CEL   27.67%    passed     99.67%
+ 380  K001S.CEL   28.20%    passed     87.23%
+ 381  K002L.CEL   27.76%    passed     92.34%
+ 382  K002S.CEL   28.09%    passed     51.52%
+ 383  K003S.CEL   28.50%    passed     89.59%
+ 384  K004L.CEL   28.94%    passed     86.43%
+ 385  K004S.CEL   28.85%    passed     96.89%
+ 386  K005L.CEL   27.95%    passed     97.73%
+ 387  K005S.CEL   28.16%    passed     84.42%
+ 388  K006L.CEL   28.44%    passed     38.71%
+ 389  K006S.CEL   27.41%    passed     84.23%
+ 390  K008L.CEL   27.91%    passed     38.78%
+ 391  K008S.CEL   28.09%    passed     81.69%
+ 392  K009L.CEL   28.73%    passed     76.67%
+ 393  K009S.CEL   28.04%    passed     95.72%
+ 394  K010L.CEL   28.03%    passed     79.20%
+ 395  K010S.CEL   27.90%    passed     81.61%
+ 396  K011L.CEL   27.68%    passed     91.83%
+ 397  K011S.CEL   28.68%    passed     68.22%
+ 398  K012L.CEL   27.87%    passed     84.02%
+ 399  K012S.CEL   28.31%    passed     48.64%
+ 400  K013L.CEL   27.84%    passed     52.44%
+ 401  K013S.CEL   27.74%    passed     93.57%
+ 402  K014L.CEL   28.24%    passed     13.71%
+ 403  K014S.CEL   27.78%    passed     79.92%
+ 404  K015L.CEL   28.08%    passed     42.89%
+ 405  K015S.CEL   27.70%    passed     24.14%
+ 406  K016L.CEL   27.84%    passed     93.06%
+ 407  K016S.CEL   28.90%    passed     84.90%
+ 408  K017L.CEL   28.53%    passed     84.22%
+ 409  K017S.CEL   27.63%    passed     89.85%
+ 410  K018L.CEL   28.82%    passed     71.09%
+ 411  K018S.CEL   28.65%    passed     39.56%
+ 412  K019L.CEL   27.84%    passed     99.66%
+ 413  K019S.CEL   28.53%    passed     71.53%
+ 414  K020L.CEL   27.98%    passed     72.39%
+ 415  K020S.CEL   28.19%    passed     86.10%
+ 416  K021L.CEL   28.42%    passed     93.01%
+ 417  K021S.CEL   28.53%    passed     96.71%
+ 418  K022L.CEL   27.76%    passed     94.29%
+ 419  K022S.CEL   28.57%    passed     62.40%
+ 420  K023L.CEL   27.70%    passed     60.67%
+ 421  K023S.CEL   29.97%    passed     53.46%
+ 422  K024L.CEL   28.65%    passed     83.40%
+ 423  K024S.CEL   27.87%    passed     93.85%
+ 424  K025L.CEL   28.16%    passed     77.00%
+ 425  K025S.CEL   28.38%    passed     55.53%
+ 426  K026L.CEL   28.45%    passed     72.41%
+ 427  K026S.CEL   26.89%    passed     94.30%
+ 428  K027L.CEL   27.91%    passed     96.77%
+ 429  K027S.CEL   29.81%    passed     70.45%
+ 430  K028L.CEL   28.23%    passed     67.75%
+ 431  K028S.CEL   28.24%    passed     52.36%
+ 432  K029L.CEL   28.41%    passed     55.85%
+ 433  K029S.CEL   28.68%    passed     98.08%
+ 434  K030L.CEL   28.86%    passed     79.87%
+ 435  K030S.CEL   27.87%    passed     98.59%
+ 436  K031L.CEL   28.40%    passed     69.54%
+ 437  K031S.CEL   28.66%    passed     95.31%
+ 438  K032L.CEL   29.35%    passed     78.45%
+ 439  K032S.CEL   29.07%    passed     77.93%
+ 440  K033L.CEL   29.67%    passed     66.45%
+ 441  K033S.CEL   27.95%    passed     84.03%
+ 442  K034L.CEL   27.98%    passed     92.87%
+ 443  K034S.CEL   28.12%    passed     57.51%
+ 444  K035L.CEL   28.73%    passed     31.74%
+ 445  K035S.CEL   28.23%    passed     90.94%
+ 446  K036L.CEL   29.18%    passed     74.55%
+ 447  K036S.CEL   30.19%    passed     83.18%
+ 448  K037L.CEL   28.32%    passed     24.22%
+ 449  K037S.CEL   28.16%    passed     61.11%
+ 450  K038L.CEL   27.58%    passed     98.04%
+ 451  K038S.CEL   27.88%    passed     78.48%
+ 452  K039L.CEL   26.98%    passed     61.52%
+ 453  K039S.CEL   28.53%    passed     95.40%
+ 454  K040L.CEL   28.29%    passed     97.61%
+ 455  K040S.CEL   29.52%    passed     76.43%
+ 456  K041L.CEL   28.08%    passed     88.96%
+ 457  K041S.CEL   27.75%    passed     25.67%
+ 458  K042L.CEL   29.11%    passed     79.31%
+ 459  K042S.CEL   27.86%    passed     53.90%
+ 460  K043L.CEL   28.21%    passed     97.48%
+ 461  K043S.CEL   28.85%    passed     92.75%
+ 462  K044L.CEL   28.42%    passed     92.49%
+ 463  K044S.CEL   28.00%    passed     75.86%
+ 464  K045L.CEL   29.40%    passed     67.58%
+ 465  K045S.CEL   28.64%    passed     73.80%
+ 466  K046L.CEL   28.12%    passed     80.03%
+ 467  K046S.CEL   28.74%    passed     86.60%
+ 468  K047L.CEL   28.46%    passed     68.07%
+ 469  K047S.CEL   28.00%    passed     75.80%
+ 470  K048L.CEL   29.10%    passed     79.63%
+ 471  K048S.CEL   28.23%    passed     95.43%
+ 472  K049L.CEL   29.22%    passed     77.71%
+ 473  K049S.CEL   28.12%    passed     25.86%
+ 474  K050L.CEL   28.49%    passed     47.15%
+ 475  K050S.CEL   27.75%    passed     32.00%
+ 476  K051L.CEL   27.91%    passed     48.05%
+ 477  K051S.CEL   29.10%    passed     78.31%
+ 478  K052L.CEL   28.31%    passed     95.76%
+ 479  K052S.CEL   28.15%    passed     72.05%
+ 480  K053L.CEL   28.20%    passed     67.19%
+ 481  K053S.CEL   28.79%    passed     74.61%
+ 482  K054L.CEL   28.50%    passed     60.86%
+ 483  K054S.CEL   28.75%    passed     82.00%
+ 484  K055L.CEL   28.24%    passed     99.96%
+ 485  K055S.CEL   28.99%    passed     40.89%
+ 486  K056L.CEL   28.25%    passed     41.99%
+ 487  K056S.CEL   28.94%    passed     92.18%
+ 488  K057S.CEL   28.17%    passed     94.18%
+ 489  K058L.CEL   29.05%    passed     53.25%
+ 490  K058S.CEL   28.62%    passed     95.42%
+ 491  K059L.CEL   28.98%    passed     97.33%
+ 492  K059S.CEL   27.61%    passed     69.03%
+ 493  K060L.CEL   28.11%    passed     80.36%
+ 494  K060S.CEL   28.53%    passed     97.48%
+ 495  K061L.CEL   27.51%    passed     96.50%
+ 496  K061S.CEL   28.28%    passed     97.27%
+ 497  K062L.CEL   27.38%    passed     78.04%
+ 498  K062S.CEL   28.66%    passed     34.48%
+ 499  K063L.CEL   29.36%    passed     67.20%
+ 500  K063S.CEL   27.84%    passed     84.03%
+ 501  K064L.CEL   28.75%    passed     80.84%
+ 502  K064S.CEL   27.88%    passed     40.49%
+ 503  K065L.CEL   29.39%    passed     94.30%
+ 504  K065S.CEL   27.61%    passed     41.79%
+ 505  K066L.CEL   29.08%    passed     78.26%
+ 506  K066S.CEL   27.75%    passed     74.53%
+ 507  K067L.CEL   28.48%    passed     96.07%
+ 508  K067S.CEL   28.53%    passed     40.99%
+ 509  K068L.CEL   28.56%    passed     81.39%
+ 510  K068S.CEL   26.92%    passed     49.16%
+ 511  K069L.CEL   28.46%    passed     98.17%
+ 512  K069S.CEL   28.05%    passed     88.65%
+ 513  K070L.CEL   28.86%    passed     83.92%
+ 514  K070S.CEL   29.27%    passed     60.23%
+ 515  K071L.CEL   28.15%    passed     38.18%
+ 516  K071S.CEL   29.03%    passed     64.42%
+ 517  K072L.CEL   27.57%    passed     90.00%
+ 518  K072S.CEL   27.84%    passed     61.61%
+ 519  K073L.CEL   27.22%    passed     52.03%
+ 520  K073S.CEL   27.71%    passed     51.12%
+ 521  K074L.CEL   29.08%    passed     99.08%
+ 522  K074S.CEL   27.53%    passed     85.71%
+ 523  K075L.CEL   29.47%    passed     66.56%
+ 524  K075S.CEL   28.13%    passed     68.21%
+ 525  K076L.CEL   27.74%    passed     75.20%
+ 526  K076S.CEL   28.62%    passed     92.38%
+ 527  K077L.CEL   28.81%    passed     31.40%
+ 528  K077S.CEL   27.67%    passed     87.72%
+ 529  K078L.CEL   28.17%    passed     91.37%
+ 530  K078S.CEL   29.49%    passed     93.54%
+ 531  K079L.CEL   27.79%    passed     84.77%
+ 532  K079S.CEL   28.35%    passed     60.60%
+ 533  K080L.CEL   28.64%    passed     97.74%
+ 534  K080S.CEL   28.71%    passed     92.74%
+ 535  K081L.CEL   27.98%    passed     91.66%
+ 536  K081S.CEL   27.68%    passed     58.94%
+ 537  K082L.CEL   29.07%    passed     99.62%
+ 538  K082S.CEL   28.45%    passed     80.56%
+ 539  K083L.CEL   28.46%    passed     94.92%
+ 540  K083S.CEL   28.58%    passed     98.07%
+ 541  K084L.CEL   29.16%    passed     97.43%
+ 542  K084S.CEL   27.54%    passed     73.99%
+ 543  K085L.CEL   28.15%    passed     94.44%
+ 544  K085S.CEL   28.58%    passed     73.42%
+ 545  K086L.CEL   28.97%    passed     72.55%
+ 546  K086S.CEL   27.55%    passed     91.90%
+ 547  K087L.CEL   28.46%    passed     92.79%
+ 548  K088L.CEL   27.88%    passed     73.32%
+ 549  K088S.CEL   28.03%    passed     83.86%
+ 550  K089L.CEL   28.79%    passed     96.85%
+ 551  K089S.CEL   28.15%    passed     57.50%
+ 552  K090L.CEL   28.16%    passed     84.25%
+ 553  K090S.CEL   27.55%    passed     56.69%
+ 554  K091L.CEL   29.52%    passed     41.08%
+ 555  K091S.CEL   28.79%    passed     61.33%
+ 556  K092L.CEL   27.78%    passed     85.50%
+ 557  K092S.CEL   27.30%    passed     95.01%
+ 558  K093L.CEL   29.38%    passed     90.01%
+ 559  K093S.CEL   28.32%    passed     53.78%
+ 560  K094L.CEL   28.27%    passed     80.80%
+ 561  K094S.CEL   27.30%    passed     99.50%
+ 562  K095L.CEL   27.84%    passed     83.69%
+ 563  K095S.CEL   27.91%    passed     74.99%
+ 564  K096L.CEL   27.95%    passed     22.18%
+ 565  K096S.CEL   29.28%    passed     99.51%
+ 566  K097L.CEL   28.85%    passed     97.59%
+ 567  K097S.CEL   27.62%    passed     93.89%
+ 568  K098L.CEL   28.05%    passed     95.61%
+ 569  K098S.CEL   28.15%    passed     66.48%
+ 570  K099S.CEL   26.79%    passed     95.54%
+ 571  K100S.CEL   28.75%    passed     47.59%
+ 572  L001M.CEL   28.69%    passed     76.77%
+ 573  L002M.CEL   28.82%    passed     82.08%
+ 574  L003M.CEL   27.99%    passed     62.53%
+ 575  L004M.CEL   27.58%    passed     78.26%
+ 576  L005M.CEL   27.22%    passed     86.71%
+ 577  L006M.CEL   27.83%    passed     91.00%
+ 578  L007M.CEL   28.58%    passed     87.32%
+ 579  L008M.CEL   28.08%    passed     81.19%
+ 580  L009M.CEL   27.75%    passed     99.35%
+ 581  L010M.CEL   27.88%    passed     99.79%
+ 582  L011M.CEL   28.62%    passed     92.78%
+ 583  L012M.CEL   27.91%    passed     84.86%
+ 584  L013M.CEL   27.57%    passed     90.01%
+ 585  L014M.CEL   28.23%    passed     90.77%
+ 586  L015M.CEL   27.80%    passed     71.19%
+ 587  L016M.CEL   28.13%    passed     94.97%
+ 588  L017M.CEL   27.64%    passed     61.99%
+ 589  L018M.CEL   28.81%    passed     51.18%
+ 590  L019M.CEL   29.34%    passed     54.34%
+ 591  L020M.CEL   27.99%    passed     83.11%
+ 592  L022M.CEL   27.50%    passed     68.37%
+ 593  L023M.CEL   27.95%    passed     70.37%
+ 594  L024M.CEL   28.05%    passed     64.36%
+ 595  L025M.CEL   27.64%    passed     97.21%
+ 596  L026M.CEL   29.78%    passed     29.09%
+ 597  L027M.CEL   27.68%    passed     85.21%
+ 598  L028M.CEL   27.25%    passed     93.85%
+ 599  L029M.CEL   28.16%    passed     53.40%
+ 600  L030M.CEL   27.67%    passed     99.57%
+ 601  L031M.CEL   28.87%    passed     49.85%
+ 602  L032M.CEL   28.05%    passed     69.30%
+ 603  L033M.CEL   28.38%    passed     81.32%
+ 604  L034M.CEL   27.94%    passed     63.66%
+ 605  L035M.CEL   27.94%    passed     95.64%
+ 606  L036M.CEL   27.51%    passed     80.72%
+ 607  L037M.CEL   27.78%    passed     97.25%
+ 608  L038M.CEL   29.19%    passed     76.50%
+ 609  L039M.CEL   28.20%    passed     93.00%
+ 610  L040M.CEL   28.93%    passed     74.59%
+ 611  L041M.CEL   30.48%    passed     58.74%
+ 612  L042M.CEL   28.00%    passed     78.23%
+ 613  L043M.CEL   28.21%    passed     80.05%
+ 614  L044M.CEL   27.83%    passed     44.96%
+ 615  L045M.CEL   27.84%    passed     69.66%
+ 616  L046M.CEL   27.99%    passed     43.23%
+ 617  L047M.CEL   27.09%    passed     94.39%
+ 618  L048M.CEL   28.87%    passed     83.99%
+ 619  L049M.CEL   27.79%    passed     97.20%
+ 620  L050M.CEL   26.73%    passed     65.87%
+ 621  L051M.CEL   27.79%    passed     90.04%
+ 622  L052M.CEL   28.48%    passed     49.97%
+ 623  L053M.CEL   29.15%    passed     81.37%
+ 624  L054M.CEL   28.05%    passed     97.71%
+ 625  L055M.CEL   28.89%    passed     68.01%
+ 626  L057M.CEL   27.74%    passed     68.28%
+ 627  L059M.CEL   27.80%    passed     87.94%
+ 628  L060M.CEL   28.54%    passed     83.87%
+ 629  L061M.CEL   27.99%    passed     77.93%
+ 630  L062M.CEL   27.30%    passed     77.52%
+ 631  L063M.CEL   28.64%    passed     68.86%
+ 632  L064M.CEL   29.89%    passed     98.53%
+ 633  L065M.CEL   28.54%    passed     37.62%
+ 634  L066M.CEL   28.83%    passed     93.45%
+ 635  L067M.CEL   28.78%    passed     92.35%
+ 636  L068M.CEL   27.09%    passed     98.67%
+ 637  L069M.CEL   28.15%    passed     78.48%
+ 638  L070M.CEL   28.21%    passed     93.12%
+ 639  L071M.CEL   28.77%    passed     71.73%
+ 640  L072M.CEL   27.66%    passed     84.24%
+ 641  L073M.CEL   28.37%    passed     54.19%
+ 642  L074M.CEL   28.15%    passed     83.30%
+ 643  L075M.CEL   28.58%    passed     25.49%
+ 644  L076M.CEL   28.87%    passed     43.27%
+ 645  L077M.CEL   27.55%    passed     94.91%
+ 646  L078M.CEL   28.21%    passed     55.80%
+ 647  L079M.CEL   27.94%    passed     56.62%
+ 648  L080M.CEL   29.24%    passed     39.99%
+ 649  L081M.CEL   28.35%    passed     86.95%
+ 650  L082M.CEL   27.26%    passed     94.18%
+ 651  L083M.CEL   28.66%    passed     91.83%
+ 652  L084M.CEL   27.49%    passed     80.20%
+ 653  L085M.CEL   27.28%    passed     59.39%
+ 654  L086M.CEL   28.62%    passed     99.39%
+ 655  L087M.CEL   27.87%    passed     60.33%
+ 656  L088M.CEL   26.50%    passed     98.78%
+ 657  L089M.CEL   27.41%    passed     95.03%
+ 658  L090M.CEL   27.92%    passed     97.73%
+ 659  L091M.CEL   27.33%    passed     91.61%
+ 660  L092M.CEL   27.74%    passed     67.56%
+ 661  L093M.CEL   27.71%    passed     76.39%
+ 662  L094M.CEL   28.75%    passed     75.99%
+ 663  L095M.CEL   28.07%    passed     98.68%
+ 664  L096M.CEL   27.62%    passed     99.10%
+ 665  L097M.CEL   27.91%    passed     79.27%
+ 666  L098M.CEL   28.04%    passed     92.22%
+ 667  L099M.CEL   28.11%    passed     82.96%
+ 668  L100M.CEL   28.12%    passed     89.78%
+ 669  L101M.CEL   28.93%    passed     82.78%
+ 670  L102M.CEL   27.33%    passed     56.58%
+ 671  L103M.CEL   28.32%    passed     50.60%
+ 672  L104M.CEL   27.92%    passed     75.16%
+ 673  L105M.CEL   28.24%    passed     75.66%
+ 674  L106M.CEL   28.70%    passed     69.01%
+ 675  L107M.CEL   27.47%    passed     98.73%
+ 676  L108M.CEL   27.21%    passed     69.06%
+ 677  L109M.CEL   28.53%    passed     57.55%
+ 678  L111M.CEL   28.41%    passed     99.22%
+ 679  L112M.CEL   29.12%    passed     78.78%
+ 680  L113M.CEL   28.62%    passed     95.81%
+ 681  L114M.CEL   28.58%    passed     47.27%
+ 682  L115M.CEL   28.40%    passed     87.61%
+ 683  L116M.CEL   27.55%    passed     66.11%
+ 684  L117M.CEL   28.48%    passed     98.48%
+ 685  L118M.CEL   27.92%    passed     89.24%
+ 686  L119M.CEL   28.62%    passed     86.73%
+ 687  L120M.CEL   28.98%    passed     99.14%
+ 688  L121M.CEL   28.15%    passed     74.17%
+ 689  L122M.CEL   27.82%    passed     92.57%
+ 690  L123M.CEL   28.98%    passed     99.51%
+ 691  L125M.CEL   29.75%    passed     82.62%
+ 692  L126M.CEL   28.87%    passed     61.33%
+ 693  L127M.CEL   28.66%    passed     49.30%
+ 694  L128M.CEL   28.23%    passed     69.57%
+ 695  L129M.CEL   29.01%    passed     81.01%
+ 696  L130M.CEL   27.78%    passed     37.97%
+ 697  L131M.CEL   28.36%    passed     34.62%
+ 698  L132M.CEL   29.56%    passed     93.60%
+ 699  L133M.CEL   27.66%    passed     43.84%
+ 700  L134M.CEL   28.74%    passed     77.85%
+ 701  L135M.CEL   27.30%    passed     70.96%
+ 702  L136M.CEL   27.64%    passed     60.39%
+ 703  L137M.CEL   28.08%    passed     96.69%
+ 704  L138M.CEL   27.45%    passed     95.97%
+ 705  L139M.CEL   29.49%    passed     92.85%
+ 706  L140M.CEL   28.40%    passed     27.02%
+ 707  L141M.CEL   28.25%    passed     94.00%
+ 708  L142M.CEL   28.91%    passed     69.17%
+ 709  L143M.CEL   28.35%    passed     70.50%
+ 710  L144M.CEL   27.94%    passed     86.23%
+ 711  L145M.CEL   27.86%    passed     57.91%
+ 712  L146M.CEL   28.15%    passed     51.10%
+ 713  L147M.CEL   28.35%    passed     42.13%
+ 714  L151M.CEL   28.16%    passed     85.32%
+ 715  L152M.CEL   28.94%    passed     56.93%
+ 716  L153M.CEL   28.71%    passed     92.58%
+ 717  L154M.CEL   28.27%    passed     14.43%
+ 718  R001L.CEL   28.49%    passed     94.29%
+ 719  R001S.CEL   27.67%    passed     81.66%
+ 720  R002L.CEL   28.24%    passed     84.93%
+ 721  R002S.CEL   27.58%    passed     90.36%
+ 722  R003L.CEL   27.58%    passed     92.39%
+ 723  R003S.CEL   28.44%    passed     58.79%
+ 724  R004L.CEL   29.24%    passed     71.76%
+ 725  R004S.CEL   28.86%    passed     35.27%
+ 726  R005L.CEL   28.66%    passed     96.79%
+ 727  R005S.CEL   28.03%    passed     98.25%
+ 728  R006L.CEL   28.37%    passed     68.10%
+ 729  R006S.CEL   26.94%    passed     13.78%
+ 730  R007L.CEL   28.58%    passed     76.85%
+ 731  R007S.CEL   26.64%    passed     72.96%
+ 732  R008L.CEL   27.94%    passed     73.89%
+ 733  R008S.CEL   26.80%    passed     76.90%
+ 734  R009L.CEL   28.20%    passed     98.13%
+ 735  R009S.CEL   26.14%    passed     97.57%
+ 736  R010L.CEL   27.49%    passed     74.23%
+ 737  R010S.CEL   28.44%    passed     86.13%
+ 738  R011L.CEL   28.11%    passed     26.84%
+ 739  R011S.CEL   27.58%    passed     51.27%
+ 740  R012L.CEL   27.28%    passed     60.73%
+ 741  R012S.CEL   27.71%    passed     62.12%
+ 742  R013L.CEL   27.46%    passed     94.74%
+ 743  R013S.CEL   26.79%    passed     83.24%
+ 744  R014L.CEL   26.48%    passed     95.74%
+ 745  R014S.CEL   28.31%    passed     92.17%
+ 746  R015L.CEL   29.14%    passed     83.74%
+ 747  R015S.CEL   28.09%    passed     96.14%
+ 748  R016L.CEL   28.23%    passed     90.69%
+ 749  R016S.CEL   27.92%    passed     90.68%
+ 750  R017L.CEL   28.62%    passed     85.47%
+ 751  R017S.CEL   28.42%    passed     90.57%
+ 752  R018L.CEL   26.79%    passed     86.34%
+ 753  R018S.CEL   28.35%    passed     88.15%
+ 754  R019L.CEL   25.58%    passed     86.88%
+ 755  R019S.CEL   28.82%    passed     96.50%
+ 756  R020L.CEL   27.98%    passed     76.74%
+ 757  R020S.CEL   27.26%    passed     82.62%
+ 758  R021L.CEL   28.73%    passed     92.46%
+ 759  R021S.CEL   29.47%    passed     27.88%
+ 760  R022L.CEL   28.65%    passed     90.49%
+ 761  R022S.CEL   27.91%    passed     78.25%
+ 762  R023L.CEL   28.35%    passed     97.49%
+ 763  R023S.CEL   27.62%    passed     97.55%
+ 764  R024L.CEL   28.01%    passed     83.45%
+ 765  R024S.CEL   28.50%    passed     75.48%
+ 766  R025L.CEL   27.01%    passed     83.22%
+ 767  R025S.CEL   28.04%    passed     62.65%
+ 768  R026L.CEL   27.61%    passed     87.46%
+ 769  R026S.CEL   25.04%    passed     41.17%
+ 770  R027L.CEL   27.01%    passed     94.32%
+ 771  R027S.CEL   27.63%    passed     67.79%
+ 772  R028L.CEL   28.33%    passed     86.32%
+ 773  R028S.CEL   28.28%    passed     32.50%
+ 774  R029L.CEL   27.96%    passed     78.31%
+ 775  R029S.CEL   27.92%    passed     99.30%
+ 776  R030L.CEL   27.90%    passed     83.16%
+ 777  R030S.CEL   28.70%    passed     86.86%
+ 778  R031L.CEL   28.48%    passed     99.64%
+ 779  R031S.CEL   27.63%    passed     84.63%
+ 780  R032L.CEL   28.56%    passed     79.97%
+ 781  R032S.CEL   28.61%    passed     75.74%
+ 782  R033L.CEL   27.18%    passed     65.86%
+ 783  R033S.CEL   28.82%    passed     96.30%
+ 784  R034L.CEL   27.82%    passed     97.63%
+ 785  R034S.CEL   27.26%    passed     73.19%
+ 786  R035L.CEL   28.37%    passed     87.82%
+ 787  R035S.CEL   28.07%    passed     89.25%
+ 788  R036L.CEL   27.64%    passed     91.66%
+ 789  R036S.CEL   26.75%    passed     68.73%
+ 790  R037L.CEL   28.78%    passed     91.08%
+ 791  R037S.CEL   28.23%    passed     67.97%
+ 792  R038L.CEL   28.45%    passed     78.41%
+ 793  R039L.CEL   27.68%    passed     65.45%
+ 794  R039S.CEL   28.36%    passed     65.37%
+ 795  R040L.CEL   27.75%    passed     88.86%
+ 796  R040S.CEL   28.27%    passed     73.03%
+ 797  R041L.CEL   27.91%    passed     76.65%
+ 798  R041S.CEL   27.92%    passed     72.23%
+ 799  R042L.CEL   27.83%    passed     49.64%
+ 800  R042S.CEL   28.48%    passed     85.64%
+ 801  R043L.CEL   28.21%    passed     78.64%
+ 802  R043S.CEL   28.73%    passed     81.54%
+ 803  R044L.CEL   28.37%    passed     91.89%
+ 804  R044S.CEL   28.13%    passed     73.78%
+ 805  R045L.CEL   27.67%    passed     66.32%
+ 806  R045S.CEL   26.83%    passed     57.28%
+ 807  R046L.CEL   27.35%    passed     86.21%
+ 808  R046S.CEL   29.30%    passed     87.73%
+ 809  R047L.CEL   26.87%    passed     83.12%
+ 810  R047S.CEL   29.63%    passed     77.09%
+ 811  R048L.CEL   29.12%    passed     77.16%
+ 812  R048S.CEL   28.21%    passed     90.55%
+ 813  R049L.CEL   28.19%    passed     61.12%
+ 814  R049S.CEL   26.98%    passed     98.49%
+ 815  R050L.CEL   27.88%    passed     30.00%
+ 816  R050S.CEL   27.57%    passed     63.90%
+ 817  R051L.CEL   28.37%    passed     97.05%
+ 818  R051S.CEL   28.17%    passed     15.16%
+ 819  R052L.CEL   26.96%    passed     73.38%
+ 820  R052S.CEL   28.78%    passed     82.01%
+ 821  R053L.CEL   27.54%    passed     77.12%
+ 822  R053S.CEL   26.40%    passed     61.24%
+ 823  R054L.CEL   27.66%    passed     60.40%
+ 824  R054S.CEL   26.30%    passed     90.93%
+ 825  R055L.CEL   28.23%    passed     98.82%
+ 826  R056L.CEL   27.67%    passed     81.23%
+ 827  R057L.CEL   26.83%    passed     99.53%
+ 828  R057S.CEL   28.50%    passed     77.94%
+ 829  R058L.CEL   27.76%    passed     92.08%
+ 830  R058S.CEL   25.33%    passed     89.98%
+ 831  R059L.CEL   29.16%    passed     73.94%
+ 832  R059S.CEL   28.01%    passed     67.23%
+ 833  R060L.CEL   28.19%    passed     55.16%
+ 834  R060S.CEL   23.59%    passed     22.85%
+ 835  R061L.CEL   28.00%    passed     68.13%
+ 836  R062L.CEL   27.75%    passed     98.79%
+ 837  R062S.CEL   27.76%    passed     45.27%
+ 838  R063L.CEL   24.98%    passed     91.90%
+ 839  R063S.CEL   28.48%    passed     96.74%
+ 840  R064L.CEL   27.92%    passed     82.32%
+ 841  R064S.CEL   26.98%    passed     90.56%
+ 842  R065L.CEL   28.82%    passed     84.72%
+ 843  R065S.CEL   27.61%    passed     81.80%
+ 844  R066L.CEL   28.82%    passed     52.09%
+ 845  R067L.CEL   28.05%    passed     92.80%
+ 846  R067S.CEL   26.73%    passed     49.32%
+ 847  R068L.CEL   27.14%    passed     79.63%
+ 848  R068S.CEL   27.96%    passed     86.15%
+ 849  R069L.CEL   29.51%    passed     90.48%
+ 850  R069S.CEL   27.26%    passed     92.40%
+ 851  R070L.CEL   28.35%    passed     96.43%
+ 852  R070S.CEL   28.05%    passed     66.82%
+ 853  R071L.CEL   27.64%    passed     98.25%
+ 854  R071S.CEL   24.69%    passed     56.12%
+ 855  R072L.CEL   27.95%    passed     79.65%
+ 856  R072S.CEL   29.20%    passed     66.58%
+ 857  R073L.CEL   27.96%    passed     48.82%
+ 858  R073S.CEL   27.84%    passed     84.62%
+ 859  R074L.CEL   28.12%    passed     88.84%
+ 860  R074S.CEL   27.33%    passed     98.11%
+ 861  R075L.CEL   27.00%    passed     76.99%
+ 862  R075S.CEL   28.09%    passed     93.74%
+ 863  R076L.CEL   29.28%    passed     72.72%
+ 864  R076S.CEL   27.71%    passed     96.04%
+ 865  R077L.CEL   28.32%    passed     53.37%
+ 866  R077S.CEL   26.60%    passed     61.13%
+ 867  R078L.CEL   28.01%    passed     87.00%
+ 868  R078S.CEL   28.15%    passed     59.75%
+ 869  R079L.CEL   27.38%    passed     31.14%
+ 870  R079S.CEL   26.36%    passed     84.03%
+ 871  R080L.CEL   28.98%    passed     42.94%
+ 872  R080S.CEL   28.31%    passed     96.18%
+ 873  R081L.CEL   27.08%    passed     99.86%
+ 874  R081S.CEL   27.92%    passed     96.92%
+ 875  R082L.CEL   27.91%    passed     93.50%
+ 876  R082S.CEL   28.38%    passed     75.39%
+ 877  R083L.CEL   26.87%    passed     97.82%
+ 878  R083S.CEL   28.25%    passed     86.67%
+ 879  R084L.CEL   27.76%    passed     82.00%
+ 880  R084S.CEL   27.12%    passed     99.79%
+ 881  R085L.CEL   27.57%    passed     73.71%
+ 882  R086L.CEL   27.91%    passed     92.38%
+ 883  R087L.CEL   27.71%    passed     92.18%
+ 884  R087S.CEL   27.74%    passed     52.28%
+ 885  R088L.CEL   25.88%    passed     83.45%
+ 886  R089L.CEL   28.98%    passed     96.77%
+ 887  R089S.CEL   27.87%    passed     95.64%
+ 888  R090L.CEL   28.25%    passed     96.11%
+ 889  R090S.CEL   26.30%    passed     76.03%
+ 890  R091L.CEL   28.60%    passed     77.89%
+ 891  R092L.CEL   27.26%    passed     90.76%
+ 892  R093L.CEL   28.77%    passed     65.30%
+ 893  R093S.CEL   27.37%    passed     90.02%
+ 894  R094L.CEL   24.73%    passed     96.07%
+ 895  R094S.CEL   28.74%    passed     96.88%
+ 896  R095L.CEL   28.16%    passed     32.56%
+ 897  R095S.CEL   28.61%    passed     62.19%
+ 898  R096L.CEL   27.92%    passed     80.04%
+ 899  R096S.CEL   28.32%    passed     86.65%
+ 900  R097L.CEL   28.01%    passed     92.80%
+ 901  R097S.CEL   27.92%    passed     34.30%
+ 902  R098L.CEL   26.09%    passed     96.20%
+ 903  R098S.CEL   27.43%    passed     91.76%
+ 904  R099L.CEL   28.19%    passed     90.62%
+ 905  R099S.CEL   28.50%    passed     68.03%
+ 906  R100L.CEL   28.50%    passed     94.65%
+ 907  R100S.CEL   28.03%    passed     86.60%
+ 908  T001L.CEL   28.11%    passed     99.48%
+ 909  T001S.CEL   28.28%    passed     84.01%
+ 910  T002L.CEL   28.05%    passed     77.83%
+ 911  T002S.CEL   29.01%    passed     94.96%
+ 912  T003L.CEL   27.84%    passed     99.70%
+ 913  T003S.CEL   29.14%    passed     22.51%
+ 914  T004L.CEL   28.54%    passed     79.62%
+ 915  T005L.CEL   28.75%    passed     75.00%
+ 916  T005S.CEL   28.82%    passed     80.69%
+ 917  T006L.CEL   29.18%    passed     31.86%
+ 918  T006S.CEL   28.09%    passed     88.56%
+ 919  T007L.CEL   27.83%    passed     99.93%
+ 920  T007S.CEL   28.58%    passed     78.40%
+ 921  T008L.CEL   27.05%    passed     68.87%
+ 922  T008S.CEL   28.20%    passed     54.62%
+ 923  T009L.CEL   28.33%    passed     36.00%
+ 924  T009S.CEL   28.58%    passed     90.78%
+ 925  T010L.CEL   28.44%    passed     69.10%
+ 926  T010S.CEL   27.70%    passed     55.32%
+ 927  T011L.CEL   28.64%    passed     34.57%
+ 928  T011S.CEL   27.98%    passed     94.72%
+ 929  T012L.CEL   27.91%    passed     99.95%
+ 930  T012S.CEL   28.28%    passed     88.06%
+ 931  T013L.CEL   28.87%    passed     71.16%
+ 932  T013S.CEL   26.72%    passed     46.07%
+ 933  T014L.CEL   28.20%    passed     82.00%
+ 934  T014S.CEL   27.83%    passed     56.12%
+ 935  T015L.CEL   28.19%    passed     90.52%
+ 936  T016L.CEL   27.55%    passed     60.97%
+ 937  T016S.CEL   28.19%    passed     62.87%
+ 938  T017L.CEL   28.04%    passed     93.28%
+ 939  T017S.CEL   28.53%    passed     74.08%
+ 940  T018L.CEL   29.53%    passed     69.97%
+ 941  T018S.CEL   27.90%    passed     86.99%
+ 942  T019L.CEL   27.98%    passed     94.68%
+ 943  T019S.CEL   27.62%    passed     76.61%
+ 944  T020L.CEL   28.15%    passed     94.27%
+ 945  T020S.CEL   28.57%    passed     98.45%
+ 946  T021L.CEL   26.94%    passed     89.29%
+ 947  T021S.CEL   28.71%    passed     88.80%
+ 948  T022L.CEL   28.04%    passed     79.90%
+ 949  T022S.CEL   28.41%    passed     89.85%
+ 950  T023L.CEL   27.98%    passed     76.63%
+ 951  T023S.CEL   28.61%    passed     59.66%
+ 952  T024L.CEL   27.45%    passed     85.28%
+ 953  T024S.CEL   27.83%    passed     88.34%
+ 954  T025L.CEL   28.54%    passed     99.29%
+ 955  T025S.CEL   28.66%    passed     57.58%
+ 956  T026L.CEL   28.04%    passed     97.65%
+ 957  T026S.CEL   27.84%    passed     67.39%
+ 958  T027L.CEL   27.34%    passed     74.86%
+ 959  T027S.CEL   27.29%    passed     73.55%
+ 960  T028L.CEL   27.49%    passed     71.34%
+ 961  T028S.CEL   28.19%    passed     57.54%
+ 962  T029L.CEL   27.80%    passed     83.16%
+ 963  T029S.CEL   28.33%    passed     88.41%
+ 964  T030L.CEL   28.05%    passed     98.74%
+ 965  T030S.CEL   28.52%    passed     24.63%
+ 966  T031L.CEL   28.49%    passed     99.89%
+ 967  T031S.CEL   28.23%    passed     67.06%
+ 968  T032L.CEL   28.54%    passed     84.38%
+ 969  T032S.CEL   28.17%    passed     58.39%
+ 970  T033L.CEL   28.13%    passed     42.41%
+ 971  T033S.CEL   28.87%    passed     75.10%
+ 972  T034L.CEL   27.92%    passed     99.49%
+ 973  T034S.CEL   27.92%    passed     89.94%
+ 974  T035L.CEL   28.41%    passed     69.03%
+ 975  T035S.CEL   27.84%    passed     83.85%
+ 976  T036L.CEL   28.05%    passed     72.48%
+ 977  T036S.CEL   28.68%    passed     86.28%
+ 978  T037L.CEL   28.70%    passed     50.54%
+ 979  T037S.CEL   27.96%    passed     66.25%
+ 980  T038L.CEL   28.29%    passed     45.46%
+ 981  T038S.CEL   28.91%    passed     62.09%
+ 982  T039L.CEL   27.83%    passed     63.79%
+ 983  T039S.CEL   28.24%    passed     95.54%
+ 984  T040L.CEL   27.91%    passed     84.15%
+ 985  T040S.CEL   28.49%    passed     75.98%
+ 986  T041L.CEL   28.57%    passed     97.23%
+ 987  T041S.CEL   27.64%    passed     68.47%
+ 988  T042L.CEL   29.22%    passed     73.72%
+ 989  T042S.CEL   28.46%    passed     98.28%
+ 990  T043L.CEL   27.39%    passed     22.85%
+ 991  T043S.CEL   28.25%    passed     33.06%
+ 992  T044L.CEL   27.42%    passed     75.15%
+ 993  T044S.CEL   27.14%    passed     99.12%
+ 994  T045L.CEL   27.24%    passed     35.81%
+ 995  T045S.CEL   28.97%    passed     76.92%
+ 996  T046L.CEL   27.68%    passed     65.68%
+ 997  T046S.CEL   27.70%    passed     78.24%
+ 998  T047L.CEL   28.49%    passed     36.50%
+ 999  T047S.CEL   29.23%    passed     70.47%
+1000  T048L.CEL   28.53%    passed     96.65%
+1001  T048S.CEL   28.65%    passed     97.98%
+1002  T049L.CEL   28.28%    passed     58.22%
+1003  T049S.CEL   29.03%    passed     94.17%
+1004  T050L.CEL   26.69%    passed     91.24%
+1005  T050S.CEL   28.19%    passed     74.85%
+1006  T051L.CEL   28.03%    passed     99.34%
+1007  T051S.CEL   28.69%    passed     49.29%
+1008  T052L.CEL   28.17%    passed     44.44%
+1009  T052S.CEL   28.49%    passed     98.26%
+1010  T053L.CEL   28.13%    passed     80.47%
+1011  T053S.CEL   28.41%    passed     91.22%
+1012  T054L.CEL   28.13%    passed     87.84%
+1013  T054S.CEL   27.46%    passed     68.29%
+1014  T055L.CEL   28.09%    passed     87.94%
+1015  T055S.CEL   27.57%    passed     83.42%
+1016  T056L.CEL   28.20%    passed     61.05%
+1017  T056S.CEL   28.38%    passed     89.57%
+1018  T057L.CEL   28.31%    passed     35.53%
+1019  T057S.CEL   29.36%    passed     96.40%
+1020  T058L.CEL   29.43%    passed     83.61%
+1021  T058S.CEL   28.23%    passed     85.17%
+1022  T059L.CEL   28.16%    passed     64.68%
+1023  T059S.CEL   28.21%    passed     96.54%
+1024  T060L.CEL   27.67%    passed     96.55%
+1025  T060S.CEL   27.90%    passed     78.17%
+1026  T061L.CEL   28.40%    passed     71.26%
+1027  T061S.CEL   28.19%    passed     84.13%
+1028  T062L.CEL   29.24%    passed     97.97%
+1029  T062S.CEL   27.79%    passed     35.43%
+1030  T063L.CEL   28.04%    passed     44.06%
+1031  T063S.CEL   27.61%    passed     74.12%
+1032  T064L.CEL   28.82%    passed     68.60%
+1033  T064S.CEL   27.28%    passed     88.00%
+1034  T065L.CEL   28.35%    passed     98.68%
+1035  T065S.CEL   28.57%    passed     47.53%
+1036  T066L.CEL   27.49%    passed     61.07%
+1037  T066S.CEL   28.38%    passed     97.95%
+1038  T067L.CEL   27.95%    passed     50.56%
+1039  T067S.CEL   28.54%    passed     61.34%
+1040  T068L.CEL   27.57%    passed     79.92%
+1041  T068S.CEL   28.40%    passed     91.45%
+1042  T069L.CEL   27.57%    passed     59.99%
+1043  T069S.CEL   28.85%    passed     94.00%
+1044  T070L.CEL   27.86%    passed     89.38%
+1045  T070S.CEL   27.88%    passed     93.82%
+1046  T071L.CEL   27.45%    passed     91.20%
+1047  T071S.CEL   27.13%    passed     84.43%
+1048  T072S.CEL   28.17%    passed     96.65%
+1049  T073L.CEL   28.46%    passed     96.62%
+1050  T073S.CEL   28.08%    passed     92.56%
+1051  T074L.CEL   26.84%    passed     89.47%
+1052  T074S.CEL   27.96%    passed     90.31%
+1053  T075L.CEL   27.42%    passed     97.83%
+1054  T075S.CEL   29.11%    passed     95.98%
+1055  T076L.CEL   27.83%    passed     96.90%
+1056  T076S.CEL   28.20%    passed     79.30%
+1057  T077L.CEL   28.21%    passed     62.20%
+1058  T077S.CEL   28.19%    passed     47.04%
+1059  T078L.CEL   27.84%    passed     98.87%
+1060  T078S.CEL   28.58%    passed     78.06%
+1061  T079L.CEL   27.86%    passed     99.46%
+1062  T079S.CEL   28.35%    passed     94.34%
+1063  T080L.CEL   28.50%    passed     98.97%
+1064  T080S.CEL   28.62%    passed     57.63%
+1065  T081L.CEL   27.99%    passed     82.88%
+1066  T081S.CEL   28.65%    passed     90.83%
+1067  T082L.CEL   28.42%    passed     95.94%
+1068  T082S.CEL   28.57%    passed     94.83%
+1069  T083L.CEL   28.60%    passed     73.86%
+1070  T083S.CEL   28.21%    passed     95.23%
+1071  T084L.CEL   27.43%    passed     65.86%
+1072  T084S.CEL   27.01%    passed     90.54%
+1073  T085L.CEL   27.58%    passed     90.67%
+1074  T085S.CEL   27.16%    passed     71.73%
+1075  T086L.CEL   28.31%    passed     85.56%
+1076  T086S.CEL   28.46%    passed     99.22%
+1077  T087L.CEL   28.74%    passed     58.10%
+1078  T087S.CEL   27.53%    passed     91.95%
+1079  T088L.CEL   27.37%    passed     62.17%
+1080  T088S.CEL   28.36%    passed     56.95%
+1081  T089L.CEL   28.28%    passed     98.13%
+1082  T089S.CEL   27.01%    passed     88.43%
+1083  T090L.CEL   27.45%    passed     92.92%
+1084  T090S.CEL   27.90%    passed     80.62%
+1085  T091L.CEL   28.17%    passed     69.26%
+1086  T091S.CEL   28.32%    passed     89.91%
+1087  T092L.CEL   27.43%    passed     84.56%
+1088  T092S.CEL   27.95%    passed     48.66%
+1089  T093L.CEL   28.09%    passed     82.57%
+1090  T093S.CEL   27.70%    passed     96.55%
+1091  T094L.CEL   27.33%    passed     98.26%
+1092  T094S.CEL   27.74%    passed     60.53%
+1093  T095L.CEL   28.85%    passed     90.59%
+1094  T095S.CEL   28.49%    passed     53.03%
+1095  T096L.CEL   28.35%    passed     99.24%
+1096  T096S.CEL   29.05%    passed     67.82%
+1097  T097L.CEL   27.72%    passed     97.75%
+1098  T097S.CEL   27.37%    passed     74.47%
+1099  T098L.CEL   28.23%    passed     58.88%
+1100  T098S.CEL   28.24%    passed     87.50%
+1101  T099L.CEL   29.31%    passed     31.70%
+1102  T099S.CEL   28.40%    passed     83.83%
+1103  T100L.CEL   27.38%    passed     69.60%
+1104  T100S.CEL   28.57%    passed     60.75%
+****  TOTAL       28.16%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 1.853 seconds
+Generating 1000 samples for ultrafast bootstrap (seed: 2032)...
+
+NOTE: 300 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -2245722.454
+2. Current log-likelihood: -1976556.974
+3. Current log-likelihood: -1963231.540
+4. Current log-likelihood: -1962572.160
+5. Current log-likelihood: -1962111.129
+6. Current log-likelihood: -1961837.469
+7. Current log-likelihood: -1961528.728
+8. Current log-likelihood: -1961315.887
+9. Current log-likelihood: -1961090.983
+10. Current log-likelihood: -1960928.333
+11. Current log-likelihood: -1960761.100
+12. Current log-likelihood: -1960633.273
+13. Current log-likelihood: -1960509.206
+14. Current log-likelihood: -1960411.880
+15. Current log-likelihood: -1960322.288
+16. Current log-likelihood: -1960252.482
+17. Current log-likelihood: -1960185.734
+18. Current log-likelihood: -1960136.100
+19. Current log-likelihood: -1960090.070
+20. Current log-likelihood: -1960068.837
+21. Current log-likelihood: -1960042.382
+22. Current log-likelihood: -1959948.816
+23. Current log-likelihood: -1959899.364
+24. Current log-likelihood: -1959861.041
+25. Current log-likelihood: -1959841.917
+26. Current log-likelihood: -1959794.853
+27. Current log-likelihood: -1959794.614
+Optimal log-likelihood: -1959794.612
+Rate parameters:  A-C: 1.04883  A-G: 3.18602  A-T: 0.00010  C-G: 0.00010  C-T: 3.69404  G-T: 1.00000
+Warning! Some parameters hit the boundaries
+Base frequencies:  A: 0.235  C: 0.262  G: 0.289  T: 0.214
+Parameters optimization took 27 rounds (80.680 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 9.9547 secs using 390.9% CPU
+Computing ML distances took 9.999899 sec (of wall-clock time) 38.982033 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.01141 secs using 357.4% CPU
+Computing RapidNJ tree took 0.236795 sec (of wall-clock time) 0.478394 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -1960685.165
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 213.539 second
+Computing log-likelihood of 98 initial trees ... 63.985 seconds
+Current best score: -1959794.612
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -1958855.855
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -1956373.288
+Iteration 10 / LogL: -1959252.765 / Time: 0h:9m:41s
+Iteration 20 / LogL: -1959634.061 / Time: 0h:12m:57s
+Finish initializing candidate tree set (20)
+Current best tree score: -1956373.288 / CPU time: 681.060
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 25: -1956342.852
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 29: -1956145.974
+Iteration 30 / LogL: -1956364.261 / Time: 0h:15m:50s (0h:53m:59s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 39: -1956083.413
+Iteration 40 / LogL: -1956492.401 / Time: 0h:19m:2s (0h:48m:13s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 50: -1955952.001
+Iteration 50 / LogL: -1955952.001 / Time: 0h:22m:0s (0h:44m:50s left)
+Log-likelihood cutoff on original alignment: -1959224.550
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 55: -1955735.559
+Iteration 60 / LogL: -1955866.899 / Time: 0h:25m:14s (0h:40m:35s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 66: -1955582.158
+Iteration 70 / LogL: -1955939.452 / Time: 0h:28m:29s (0h:39m:36s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 74: -1955547.752
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 76: -1955543.267
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 77: -1955437.472
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 79: -1955315.174
+Iteration 80 / LogL: -1956108.127 / Time: 0h:31m:51s (0h:39m:52s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 83: -1955259.564
+Iteration 90 / LogL: -1955863.146 / Time: 0h:34m:48s (0h:36m:20s left)
+Iteration 100 / LogL: -1955270.000 / Time: 0h:37m:51s (0h:31m:42s left)
+Log-likelihood cutoff on original alignment: -1958363.378
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.669
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 110 / LogL: -1955610.827 / Time: 0h:40m:16s (0h:33m:13s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 118: -1955104.554
+Iteration 120 / LogL: -1955760.636 / Time: 0h:42m:24s (0h:34m:53s left)
+Iteration 130 / LogL: -1955701.503 / Time: 0h:44m:30s (0h:30m:20s left)
+Iteration 140 / LogL: -1955364.287 / Time: 0h:46m:37s (0h:26m:8s left)
+Iteration 150 / LogL: -1955205.550 / Time: 0h:49m:0s (0h:22m:20s left)
+Log-likelihood cutoff on original alignment: -1958363.378
+Iteration 160 / LogL: -1955362.662 / Time: 0h:51m:13s (0h:18m:40s left)
+Iteration 170 / LogL: -1955635.561 / Time: 0h:53m:36s (0h:15m:13s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 173: -1955036.428
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 176: -1955026.486
+Iteration 180 / LogL: -1955591.297 / Time: 0h:55m:46s (0h:29m:53s left)
+Iteration 190 / LogL: -1955542.261 / Time: 0h:58m:51s (0h:26m:45s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 195: -1954773.203
+Iteration 200 / LogL: -1955501.699 / Time: 1h:1m:21s (0h:29m:16s left)
+Log-likelihood cutoff on original alignment: -1957763.889
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.830
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 210 / LogL: -1955466.725 / Time: 1h:3m:37s (0h:27m:22s left)
+Iteration 220 / LogL: -1955253.420 / Time: 1h:5m:34s (0h:23m:56s left)
+Iteration 230 / LogL: -1955522.561 / Time: 1h:7m:40s (0h:20m:40s left)
+Iteration 240 / LogL: -1955352.841 / Time: 1h:9m:50s (0h:17m:31s left)
+Iteration 250 / LogL: -1955317.495 / Time: 1h:12m:8s (0h:14m:28s left)
+Log-likelihood cutoff on original alignment: -1957763.889
+Iteration 260 / LogL: -1955193.250 / Time: 1h:14m:38s (0h:11m:31s left)
+Iteration 270 / LogL: -1954967.666 / Time: 1h:16m:53s (0h:8m:34s left)
+Iteration 280 / LogL: -1955137.432 / Time: 1h:19m:8s (0h:5m:40s left)
+Iteration 290 / LogL: -1955494.086 / Time: 1h:21m:25s (0h:2m:48s left)
+Iteration 300 / LogL: -1954883.469 / Time: 1h:23m:5s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -1957763.889
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.883
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 310 / LogL: -1955434.569 / Time: 1h:24m:58s (0h:24m:44s left)
+Iteration 320 / LogL: -1955030.380 / Time: 1h:26m:47s (0h:21m:45s left)
+Iteration 330 / LogL: -1955362.131 / Time: 1h:28m:36s (0h:18m:50s left)
+Iteration 340 / LogL: -1955312.438 / Time: 1h:30m:24s (0h:15m:59s left)
+Iteration 350 / LogL: -1954994.939 / Time: 1h:32m:12s (0h:13m:12s left)
+Log-likelihood cutoff on original alignment: -1957763.889
+Iteration 360 / LogL: -1955157.258 / Time: 1h:34m:5s (0h:10m:28s left)
+Iteration 370 / LogL: -1954948.561 / Time: 1h:35m:49s (0h:7m:47s left)
+Iteration 380 / LogL: -1955813.162 / Time: 1h:37m:30s (0h:5m:8s left)
+Iteration 390 / LogL: -1954922.318 / Time: 1h:39m:9s (0h:2m:32s left)
+Iteration 400 / LogL: -1954811.693 / Time: 1h:40m:47s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -1956290.551
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.952
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 410 / LogL: -1955378.594 / Time: 1h:42m:25s (0h:22m:31s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 420: -1954741.872
+Iteration 420 / LogL: -1954741.872 / Time: 1h:44m:6s (0h:24m:50s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 422: -1954483.973
+Iteration 430 / LogL: -1955490.839 / Time: 1h:45m:48s (0h:22m:40s left)
+Iteration 440 / LogL: -1954875.401 / Time: 1h:47m:25s (0h:20m:3s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 450: -1954464.776
+Iteration 450 / LogL: -1954464.776 / Time: 1h:49m:3s (0h:24m:16s left)
+Log-likelihood cutoff on original alignment: -1956290.551
+Iteration 460 / LogL: -1954765.523 / Time: 1h:50m:49s (0h:21m:43s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 465: -1954329.161
+Iteration 470 / LogL: -1954930.111 / Time: 1h:52m:33s (0h:22m:47s left)
+Iteration 480 / LogL: -1955056.626 / Time: 1h:54m:16s (0h:20m:16s left)
+Iteration 490 / LogL: -1955006.974 / Time: 1h:56m:0s (0h:17m:47s left)
+Iteration 500 / LogL: -1954800.343 / Time: 1h:57m:56s (0h:15m:21s left)
+Log-likelihood cutoff on original alignment: -1956290.551
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.871
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 510 / LogL: -1954887.682 / Time: 1h:59m:45s (0h:21m:10s left)
+Iteration 520 / LogL: -1954665.541 / Time: 2h:1m:29s (0h:18m:43s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 527: -1954316.279
+Iteration 530 / LogL: -1955152.054 / Time: 2h:3m:14s (0h:22m:35s left)
+Iteration 540 / LogL: -1954868.968 / Time: 2h:4m:56s (0h:20m:9s left)
+Iteration 550 / LogL: -1954624.837 / Time: 2h:6m:46s (0h:17m:46s left)
+Log-likelihood cutoff on original alignment: -1956290.551
+Iteration 560 / LogL: -1954564.870 / Time: 2h:8m:33s (0h:15m:24s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 565: -1954278.337
+Iteration 570 / LogL: -1954797.918 / Time: 2h:10m:19s (0h:21m:45s left)
+Iteration 580 / LogL: -1954675.762 / Time: 2h:12m:5s (0h:19m:23s left)
+Iteration 590 / LogL: -1954581.615 / Time: 2h:13m:49s (0h:17m:2s left)
+Iteration 600 / LogL: -1955174.836 / Time: 2h:15m:35s (0h:14m:42s left)
+Log-likelihood cutoff on original alignment: -1956290.551
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.859
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 610 / LogL: -1954800.863 / Time: 2h:17m:22s (0h:20m:17s left)
+Iteration 620 / LogL: -1954836.879 / Time: 2h:19m:4s (0h:17m:58s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 623: -1954246.850
+Iteration 630 / LogL: -1954714.770 / Time: 2h:20m:45s (0h:20m:48s left)
+Iteration 640 / LogL: -1954744.931 / Time: 2h:22m:20s (0h:18m:29s left)
+Iteration 650 / LogL: -1954833.071 / Time: 2h:23m:57s (0h:16m:11s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+Iteration 660 / LogL: -1954705.393 / Time: 2h:25m:38s (0h:13m:55s left)
+Iteration 670 / LogL: -1954519.878 / Time: 2h:27m:19s (0h:11m:40s left)
+Iteration 680 / LogL: -1954402.543 / Time: 2h:29m:0s (0h:9m:26s left)
+Iteration 690 / LogL: -1954729.770 / Time: 2h:30m:44s (0h:7m:13s left)
+Iteration 700 / LogL: -1954456.438 / Time: 2h:32m:21s (0h:5m:0s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.857
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 710 / LogL: -1954702.407 / Time: 2h:34m:4s (0h:19m:33s left)
+Iteration 720 / LogL: -1954715.105 / Time: 2h:35m:46s (0h:17m:19s left)
+Iteration 730 / LogL: -1954816.162 / Time: 2h:37m:28s (0h:15m:7s left)
+Iteration 740 / LogL: -1954551.526 / Time: 2h:39m:11s (0h:12m:55s left)
+Iteration 750 / LogL: -1954572.971 / Time: 2h:40m:54s (0h:10m:44s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 758: -1954209.732
+Iteration 760 / LogL: -1954535.554 / Time: 2h:42m:39s (0h:20m:59s left)
+Iteration 770 / LogL: -1954716.631 / Time: 2h:44m:18s (0h:18m:47s left)
+Iteration 780 / LogL: -1954617.607 / Time: 2h:46m:0s (0h:16m:37s left)
+Iteration 790 / LogL: -1954827.483 / Time: 2h:47m:47s (0h:14m:27s left)
+Iteration 800 / LogL: -1954778.711 / Time: 2h:49m:29s (0h:12m:18s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.857
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 810: -1954179.111
+Iteration 810 / LogL: -1954179.111 / Time: 2h:51m:18s (0h:21m:10s left)
+Iteration 820 / LogL: -1954894.136 / Time: 2h:52m:59s (0h:19m:0s left)
+Iteration 830 / LogL: -1954593.075 / Time: 2h:54m:46s (0h:16m:51s left)
+Iteration 840 / LogL: -1954656.332 / Time: 2h:56m:32s (0h:14m:43s left)
+Iteration 850 / LogL: -1954509.746 / Time: 2h:58m:22s (0h:12m:36s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+Iteration 860 / LogL: -1954539.502 / Time: 3h:0m:8s (0h:10m:29s left)
+Iteration 870 / LogL: -1954761.695 / Time: 3h:1m:52s (0h:8m:22s left)
+Iteration 880 / LogL: -1954625.558 / Time: 3h:3m:40s (0h:6m:16s left)
+Iteration 890 / LogL: -1954603.393 / Time: 3h:5m:23s (0h:4m:10s left)
+Iteration 900 / LogL: -1954639.116 / Time: 3h:7m:2s (0h:2m:4s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.890
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+Iteration 910 / LogL: -1954394.187 / Time: 3h:8m:48s (0h:18m:41s left)
+Iteration 920 / LogL: -1954500.511 / Time: 3h:10m:35s (0h:16m:35s left)
+Iteration 930 / LogL: -1954535.728 / Time: 3h:12m:20s (0h:14m:29s left)
+Iteration 940 / LogL: -1954897.887 / Time: 3h:14m:8s (0h:12m:24s left)
+Iteration 950 / LogL: -1954913.458 / Time: 3h:15m:50s (0h:10m:18s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+Iteration 960 / LogL: -1954544.031 / Time: 3h:17m:39s (0h:8m:14s left)
+Iteration 970 / LogL: -1954763.513 / Time: 3h:19m:25s (0h:6m:10s left)
+Iteration 980 / LogL: -1954683.810 / Time: 3h:21m:12s (0h:4m:6s left)
+Iteration 990 / LogL: -1954590.767 / Time: 3h:22m:57s (0h:2m:3s left)
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1000: -1954135.020
+Iteration 1000 / LogL: -1954135.020 / Time: 3h:24m:46s (0h:20m:29s left)
+Log-likelihood cutoff on original alignment: -1955680.741
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.932
+NOTE: UFBoot does not converge, continue at least 100 more iterations
+WARNING: bootstrap analysis did not converge. You should rerun with higher number of iterations (-nm option)
+TREE SEARCH COMPLETED AFTER 1001 ITERATIONS / Time: 3h:24m:59s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -1954135.020
+Optimal log-likelihood: -1954135.020
+Rate parameters:  A-C: 1.04883  A-G: 3.18602  A-T: 0.00010  C-G: 0.00010  C-T: 3.69404  G-T: 1.00000
+Warning! Some parameters hit the boundaries
+Base frequencies:  A: 0.235  C: 0.262  G: 0.289  T: 0.214
+Parameters optimization took 1 rounds (1.172 sec)
+BEST SCORE FOUND : -1954135.020
+Creating bootstrap support values...
+Split supports printed to NEXUS file noinv_snp_phy.min4.phy.splits.nex
+Total tree length: 68.656
+
+Total number of iterations: 1001
+CPU time used for tree search: 24306.867 sec (6h:45m:6s)
+Wall-clock time used for tree search: 12203.055 sec (3h:23m:23s)
+Total CPU time used: 24585.340 sec (6h:49m:45s)
+Total wall-clock time used: 12304.770 sec (3h:25m:4s)
+
+Computing bootstrap consensus tree...
+Reading input file noinv_snp_phy.min4.phy.splits.nex...
+1104 taxa and 19799 splits.
+Consensus tree written to noinv_snp_phy.min4.phy.contree
+Reading input trees file noinv_snp_phy.min4.phy.contree
+Log-likelihood of consensus tree: -1953933.870
+
+Analysis results written to: 
+  IQ-TREE report:                noinv_snp_phy.min4.phy.iqtree
+  Maximum-likelihood tree:       noinv_snp_phy.min4.phy.treefile
+  Likelihood distances:          noinv_snp_phy.min4.phy.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          noinv_snp_phy.min4.phy.splits.nex
+  Consensus tree:                noinv_snp_phy.min4.phy.contree
+  Screen log file:               noinv_snp_phy.min4.phy.log
+
+Date and Time: Thu Jul  2 20:09:10 2026

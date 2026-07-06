@@ -1,0 +1,25 @@
+PLINK v1.9.0-b.7.7 64-bit (22 Oct 2024)
+Options in effect:
+  --pca
+  --vcf MI_2023_filtered_no_inv_pruned0.1.vcf
+
+Hostname: Olivers-MacBook-Air.local
+Working directory: /Volumes/Synclair/Oyster_Genetics/Variants
+Start time: Mon Mar 16 14:59:05 2026
+
+Random number seed: 1773673145
+8192 MB RAM detected; reserving 4096 MB for main workspace.
+--vcf: plink-temporary.bed + plink-temporary.bim + plink-temporary.fam written.
+7571 variants loaded from .bim file.
+1104 people (0 males, 0 females, 1104 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to plink.nosex .
+Using up to 8 threads (change this with --threads).
+Before main variant filters, 1104 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is 0.994105.
+7571 variants and 1104 people pass filters and QC.
+Note: No phenotypes present.
+Relationship matrix calculation complete.
+--pca: Results saved to plink.eigenval and plink.eigenvec .
+
+End time: Mon Mar 16 14:59:06 2026
