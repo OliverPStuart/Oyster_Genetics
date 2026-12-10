@@ -1,5 +1,11 @@
 *
 !*/
 !.gitignore
+
+# Allowed file types
 !*.R
+!*.txt
 !*.sh
+
+# Always exclude macOS metadata files
+*._*
