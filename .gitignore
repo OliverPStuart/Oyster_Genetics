@@ -3,9 +3,10 @@
 !.gitignore
 
 # Allowed file types
-!*.R
+!Scripts/*.R
 !Data/*.txt
-!*.sh
+!Scripts/*.sh
+
 
 # Always exclude macOS metadata files
 *._*
