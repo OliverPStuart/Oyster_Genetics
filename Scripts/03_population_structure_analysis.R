@@ -148,6 +148,28 @@ inds <- inds %>% mutate(Population=factor(Population,
                                                    "Tralee_Bay",
                                                    "Cork_Harbour")))
 
+# Additional full population set for plotting supplementary map
+pops_full <- read.table("Data/site_details.txt",header=T,stringsAsFactors=F,comment.char="^") %>% 
+  mutate(Population=factor(Population,
+                           levels=c("Lough_Swilly",
+                                    "Clew_Bay",
+                                    "Beirtheach_Bui_Bay",
+                                    "Kilkieran_Bay",
+                                    "Galway_Bay",
+                                    "Tralee_Bay",
+                                    "Portmagee",
+                                    "Cork_Harbour"),
+                           labels=c("Lough_Swilly",
+                                    "Clew_Bay",
+                                    "Beirtheach_Bui_Bay",
+                                    "Kilkieran_Bay",
+                                    "Galway_Bay",
+                                    "Tralee_Bay",
+                                    "Portmagee",
+                                    "Cork_Harbour"))) %>%
+  arrange(Population)
+
+
 ## PCA results
 eigenvec <- read.table("Analysis/all_inds_no_inv_pruned0.1_plink_pca.eigenvec",header=F)[,-2]
 eigenval <- as.numeric(readLines("Analysis/all_inds_no_inv_pruned0.1_plink_pca.eigenval"))
@@ -360,6 +382,11 @@ base_map <- ggplot() +
 
 # Site details as sf objects
 pops_plot <- pops %>%
+  select(Code,Population,tmp_Latitude,tmp_Longitude,
+         Colour) %>%
+  sf::st_as_sf(coords = c("tmp_Longitude", "tmp_Latitude"),
+               crs=st_crs(land))
+pops_full_plot <- pops_full %>%
   select(Code,Population,tmp_Latitude,tmp_Longitude,
          Colour) %>%
   sf::st_as_sf(coords = c("tmp_Longitude", "tmp_Latitude"),
@@ -788,7 +815,44 @@ dev.off()
 
 ### Summary plots!
 
-### Population structure
+### Supp map of all sites including nexar sites
+
+all_sites_plot <- base_map + 
+  guides(fill="none") +
+  new_scale_fill() +
+  geom_sf(data=pops_full_plot,
+          pch=23,size=4,aes(fill=Code %in% c("B","P"))) + 
+  ggsflabel::geom_sf_label(data=pops_full_plot %>% filter(Code %ni% c("B","K")),
+                           mapping=aes(label=gsub("_"," ",Population),geometry=geometry),
+                           nudge_x = 0.16,
+                           hjust=0,
+                           size=3) +
+  ggsflabel::geom_sf_label(data=pops_full_plot %>% filter(Code == "B"),
+                           mapping=aes(label=gsub("_"," ",Population),geometry=geometry),
+                           nudge_x = 0.056,
+                           nudge_y = 0.1,
+                           hjust=0, 
+                           size=3) +
+  ggsflabel::geom_sf_label(data=pops_full_plot %>% filter(Code == "K"),
+                           mapping=aes(label=gsub("_"," ",Population),geometry=geometry),
+                           nudge_x = 0.15,
+                           nudge_y = 0.029,
+                           hjust=0, 
+                           size=3) +
+  scale_fill_manual(values=c("orange","grey"),
+                    labels=c("14K","NEXAR only")) + 
+  coord_sf(xlim=c(-11.1,-4.9),
+           ylim=c(51.4,55.4)) + 
+  theme(axis.title=element_blank(),
+        axis.text=element_text(size=6.5),
+        legend.key=element_rect(fill="white")) + 
+  labs(fill="Genotypes\navailable")
+
+png("Figures/all_sites.png",res=300,width=6,height=6,units='in')
+plot(all_sites_plot)
+dev.off()
+
+ ### Population structure
 # Map + fst + pca + tree
 
 map_plot <- base_map + 
@@ -816,7 +880,7 @@ map_plot <- base_map +
   coord_sf(xlim=c(-11.1,-4.9),
            ylim=c(51.4,55.4)) + 
   guides(fill="none") + 
-  theme(axis.title=element_text(size=8),
+  theme(axis.title=element_blank(),
         axis.text=element_text(size=6.5))
 
 
@@ -924,3 +988,49 @@ ld_l %>% filter(CHR==10,POS2-POS1 < 1000000,R.2 > 0.1) %>%
 
 # Look into it further
 
+### Fst of all loci versus Fst of inversions!
+
+# Get unique pairs
+fst_files <- list.files("Analysis/FST/",pattern="weir")
+
+for(i in fst_files){
+  
+  assign(i,read.table(paste0("Analysis/FST/",i),
+                      header=T,stringsAsFactors=F) %>%
+                        mutate(Pop1=substring(i,1,1),
+                               Pop2=substring(i,3,3)))
+  
+}
+
+all_fst <- as.data.frame(do.call(rbind,mget(ls(pattern="weir.fst$"))))
+rm(list=ls(pattern="weir.fst$"))
+
+# Get inversion Fst
+fst_files <- list.files("Analysis/Inversion_FST/",pattern="weir")
+
+for(i in fst_files){
+  
+  assign(i,read.table(paste0("Analysis/Inversion_FST/",i),
+                      header=T,stringsAsFactors=F) %>%
+           mutate(Pop1=substring(i,1,1),
+                  Pop2=substring(i,3,3)))
+  
+}
+
+inv_fst <- as.data.frame(do.call(rbind,mget(ls(pattern="weir.fst$"))))
+rm(list=ls(pattern="weir.fst$"))
+
+all_fst %>% 
+  ggplot(aes(x=WEIR_AND_COCKERHAM_FST)) + 
+  geom_histogram(colour=NA,fill="grey78") +
+  facet_grid(Pop1~Pop2) + 
+#  scale_x_continuous(limits=c(-0.008,0.15),
+#                     breaks=seq(0,0.1,0.05),
+#                     labels=c(0,0.05,0.1)) +
+  theme_bw() + 
+#  theme(strip.background = element_blank(),
+#        strip.text = element_blank()) + 
+  geom_vline(data=inv_fst,
+             aes(colour=as.factor(CHROM),xintercept=WEIR_AND_COCKERHAM_FST))
+
+# I don't think this gives us any information that just looking at the allele frequencies doesn't

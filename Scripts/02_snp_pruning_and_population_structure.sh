@@ -186,6 +186,27 @@ mv Variants/*min4* Analysis/trees
 cat C_keep G_keep K_keep T_keep L_keep > notC_keep
 vcftools --vcf MI_2023_filtered_no_inv.vcf --weir-fst-pop C_keep --weir-fst-pop notC_keep --out ../Analysis/FST/Cork_v_All
 
+### Analysing Fst between inversion arrangements, pooling all pops
+awk '$3 == "Alpha_Alpha" {print $1}' ../Analysis/chr4_inv_genotypes.txt > aa_4
+awk '$3 == "Beta_Beta" {print $1}' ../Analysis/chr4_inv_genotypes.txt > bb_4
+
+awk '$3 == "Alpha_Alpha" {print $1}' ../Analysis/chr6_inv_genotypes.txt > aa_6
+awk '$3 == "Beta_Beta" {print $1}' ../Analysis/chr6_inv_genotypes.txt > bb_6
+
+awk '$3 == "Alpha_Alpha" {print $1}' ../Analysis/chr9_inv_genotypes.txt > aa_9
+awk '$3 == "Beta_Beta" {print $1}' ../Analysis/chr9_inv_genotypes.txt > bb_9
+
+vcftools --vcf MI_2023_filtered_inv4.vcf --weir-fst-pop aa_4 --weir-fst-pop bb_4
+vcftools --vcf MI_2023_filtered_inv6.vcf --weir-fst-pop aa_6 --weir-fst-pop bb_6
+vcftools --vcf MI_2023_filtered_inv9.vcf --weir-fst-pop aa_9 --weir-fst-pop bb_9
+
+# Chr4: Mean: 0.57973, Weighted: 0.7559
+# Chr6: Mean: 0.71427, Weighted: 0.84982
+# Chr9: Mean: 0.52286, Weighted: 0.71992
+
+# So 6 is also probably the oldest/most diverged, highest burden of deleterious mutations?
+# Best candidate to be split up by more haplotypes?
+
 ############# POST HOC
 ############# ANALYSING LD AMONG INVERSION HOMOZYGOTES FOR CHROMOSOME 6
 
@@ -195,3 +216,19 @@ vcftools \
 --keep chr6_homokaryotype_1 \
 --geno-r2 \
 --out Analysis/chr6_homokaryotype_1
+
+### Analysing Fst among inversion genotypes
+
+mkdir -p ../Analysis/Inversion_FST
+
+for POP1 in C R G K L T; do
+    for POP2 in C R G K L T; do
+
+        if [[ "$POP1" == "$POP2" ]]; then
+            continue
+        fi
+
+        vcftools --vcf inversion_genotypes.vcf --weir-fst-pop ${POP1}_keep --weir-fst-pop ${POP2}_keep --out ../Analysis/Inversion_FST/${POP1}_${POP2}
+
+    done
+done

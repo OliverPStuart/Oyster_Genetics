@@ -664,8 +664,8 @@ vcf <- read.vcfR("Variants/phase2_2024_2025_and_14k_inv9_snps.vcf.gz")
 
 # Make data.frame of inversion genotypes for all individuals, including unknown
 sample_d <- data.frame(Sample=colnames(vcf@gt)[-1]) %>%
-  merge(.,inv_9_genotypes[,c(1,2)],all.x=T) %>%
-  mutate(Genotype=ifelse(is.na(Genotype),"Unknown",Genotype))
+  merge(.,inv_9_genotypes[,c(1,2,3)],all.x=T) %>%
+  mutate(Genotype=ifelse(is.na(Allele_Identity),"Unknown",Allele_Identity))
 
 # Perform PCA on vcf and visualise
 vcf_pca_genind <- vcfR2genind(vcf)
@@ -678,7 +678,7 @@ pca_scores <- merge(pca_scores,sample_d)
 loadings <- (pca_all$eig[1:2]/sum(pca_all$eig)) * 100
 pca_scores %>%
   ggplot(aes(x=PC1,y=PC2)) +
-  geom_point(size=1.5,aes(colour=Genotype)) + 
+  geom_point(size=1.5,aes(colour=Allele_Identity)) + 
   theme_bw() +
   theme(axis.ticks=element_blank(),
         panel.grid.minor=element_blank(),
@@ -688,17 +688,26 @@ pca_scores %>%
        y=paste0("PC2 (",round(loadings[2],2)," %)"))
 
 # k-means clustering, using the existing samples as starting points
-center_ <- pca_scores %>% filter(Genotype!="Unknown") %>%
+center_ <- pca_scores %>% filter(Allele_Identity!="Unknown") %>%
   group_by(Genotype) %>% dplyr::summarise(Center_=mean(PC1)) %>%
   pull(Center_)
 clusters <- kmeans(x=pca_scores$PC1, center_, iter.max = 500, nstart = 5,
                    algorithm = c("Lloyd"), trace=FALSE)
-pca_scores$NEXAR_Genotype <- clusters$cluster - 1
+cluster_assignments <- pca_scores %>%
+  mutate(Cluster=clusters$cluster) %>%
+  group_by(Cluster) %>%
+  count(Allele_Identity) %>%
+  filter(n==max(n)) %>% select(-n)
+pca_scores <- pca_scores %>%
+  select(-Allele_Identity) %>%
+  mutate(Cluster=clusters$cluster) %>%
+  filter(Sample %ni% inv_9_genotypes$Sample) %>% 
+  merge(.,cluster_assignments,by="Cluster")
 
 # Visualise
 pca_scores %>%
   ggplot(aes(x=PC1,y=PC2)) +
-  geom_point(size=1.5,aes(colour=as.character(NEXAR_Genotype))) + 
+  geom_point(size=1.5,aes(colour=Allele_Identity)) + 
   theme_bw() +
   theme(axis.ticks=element_blank(),
         panel.grid.minor=element_blank(),
@@ -707,16 +716,66 @@ pca_scores %>%
   labs(x=paste0("PC1 (",round(loadings[1],2)," %)"),
        y=paste0("PC2 (",round(loadings[2],2)," %)"))
 
-# Do new inv genotypes agree with old?
-pca_scores %>% filter(Genotype!="Unknown") %>%
-  mutate(Agreement=ifelse(Genotype==NEXAR_Genotype,T,F)) %>%
-  count(Agreement)
-# One disagreement, nice
-# So, new NEXAR inversion genotypes should be pretty robust
+# Write the genotypes
 nexar_inv_genotypes <- pca_scores %>%
-  filter(Genotype=="Unknown") %>%
-  mutate(Genotype=NEXAR_Genotype,Inversion="Chr9") %>%
-  select(Sample,Genotype,Inversion) 
-
+  mutate(Genotype=case_when(
+    Allele_Identity=="Alpha_Alpha" ~ 2,
+    Allele_Identity=="Alpha_Beta" ~ 1,
+    Allele_Identity=="Beta_Beta" ~ 0,
+    .default=NA
+  )) %>%
+  select(Sample,Genotype,Allele_Identity) %>% mutate(Inversion="Chr9")
 write.table(nexar_inv_genotypes,"Analysis/chr9_inv_genotypes_NEXAR.txt",
             col.names=T,row.names=F,sep="\t",quote=F)
+
+# Also produce VCFs of these
+
+# Starting with just the regular alpha and beta genotypes
+
+
+
+
+
+tmp <- readLines("Variants/MI_2023_all_data_RECODED_SORTED_miss0.03.vcf")
+tmp <- tmp[1:(which(grepl("#CHROM",tmp)) - 1)]
+tmp <- tmp[!grepl("FORMAT|bcftools|INFO|source",tmp)]
+header <- c(tmp,'##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">')
+
+# Format genotypes for tail of fail
+tail <- rbind(inv9_genotypes %>% 
+  mutate(Geno=case_when(
+    Genotype == 0 ~ "0/0",
+    Genotype == 1 ~ "0/1",
+    Genotype == 2 ~ "1/1",
+    .default="./.")) %>% 
+  select(Sample,Geno) %>%
+  tidyr::pivot_wider(names_from=Sample,values_from=Geno) %>%
+  mutate(CHROM=9,POS=1,ID=".",REF="A",ALT="T",QUAL=999,FILTER="PASS",INFO=".",FORMAT="GT") %>%
+  select(CHROM,POS,ID,REF,ALT,QUAL,FILTER,INFO,FORMAT,ends_with("CEL")),
+  inv6_genotypes %>% 
+    mutate(Geno=case_when(
+      Genotype == 0 ~ "0/0",
+      Genotype == 1 ~ "0/1",
+      Genotype == 2 ~ "1/1",
+      .default="./.")) %>% 
+    select(Sample,Geno) %>%
+    tidyr::pivot_wider(names_from=Sample,values_from=Geno) %>%
+    mutate(CHROM=6,POS=1,ID=".",REF="A",ALT="T",QUAL=999,FILTER="PASS",INFO=".",FORMAT="GT") %>%
+    select(CHROM,POS,ID,REF,ALT,QUAL,FILTER,INFO,FORMAT,ends_with("CEL")),
+  inv4_genotypes %>% 
+    mutate(Geno=case_when(
+      Genotype == 0 ~ "0/0",
+      Genotype == 1 ~ "0/1",
+      Genotype == 2 ~ "1/1",
+      .default="./.")) %>% 
+    select(Sample,Geno) %>%
+    tidyr::pivot_wider(names_from=Sample,values_from=Geno) %>%
+    mutate(CHROM=4,POS=1,ID=".",REF="A",ALT="T",QUAL=999,FILTER="PASS",INFO=".",FORMAT="GT") %>%
+    select(CHROM,POS,ID,REF,ALT,QUAL,FILTER,INFO,FORMAT,ends_with("CEL")))
+colnames(tail)[1] <- "#CHROM"
+  
+# Write the header and the tail
+cat(header,file="Variants/header_tmp1",append=F,sep="\n")
+write.table(x = tail,file="Variants/tail_tmp1",quote=F,sep="\t",col.names=T,row.names=F)
+system("cat Variants/header_tmp1 Variants/tail_tmp1 > Variants/inversion_genotypes.vcf ; rm Variants/*tmp1")
+

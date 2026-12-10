@@ -49,7 +49,7 @@ blast_results <- read.table("Data/axiom_oyster02.OE.genome_xbOstEdul1.1_coords.t
                             header = T,stringsAsFactors = F)
 vcf <- read.vcfR("Variants/MI_2023_all_data.vcf")
 all_blast <- read.csv("Data/axiom_oyster02.OE.genome_xbOstEdul1.1.matches.csv")
-# All SNPs were blasted on 71 bp contigs and are aty position 36, so 35 bp on either side
+# All SNPs were blasted on 71 bp contigs and are at position 36, so 35 bp on either side
 
 # Genome faidx
 genome <- read.table("References/GCF_947568905.1_xbOstEdul1.1_genomic.fna.fai")[c(1:10),c(1,2)]

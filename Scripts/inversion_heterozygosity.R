@@ -148,19 +148,22 @@ windowed_h <-  function(vcf,window_size=10,window_step=5,minimum=10){
 # Population information
 pops <- read.table("Data/site_details.txt",header=T,stringsAsFactors=F,
                    comment.char="^") %>%
-  filter(Code %ni% c("B","P")) %>%
   mutate(Population=factor(Population,
                            levels=c("Lough_Swilly",
                                     "Clew_Bay",
+                                    "Beirtheach_Bui_Bay",
                                     "Kilkieran_Bay",
                                     "Galway_Bay",
                                     "Tralee_Bay",
+                                    "Portmagee",
                                     "Cork_Harbour"),
                            labels=c("Lough_Swilly",
                                     "Clew_Bay",
+                                    "Beirtheach_Bui_Bay",
                                     "Kilkieran_Bay",
                                     "Galway_Bay",
                                     "Tralee_Bay",
+                                    "Portmagee",
                                     "Cork_Harbour"))) %>%
   arrange(Population)
 inds <- read.table("Data/pop_assignment_14k.txt",header=T,stringsAsFactors=F)
@@ -178,6 +181,19 @@ inds <- inds %>% mutate(Population=factor(Population,
                                                    "Tralee_Bay",
                                                    "Cork_Harbour")))
 
+inds_nexar <- read.table("Data/pop_assignment_nexar.txt",header=T,stringsAsFactors=F)
+inds_nexar <- inds_nexar %>% mutate(Population=factor(Population,
+                                          levels=c("Clew_Bay",
+                                                   "Beirtheach_Bui_Bay",
+                                                   "Galway_Bay",
+                                                   "Tralee_Bay",
+                                                   "Portmagee"),
+                                          labels=c("Clew_Bay",
+                                                   "Beirtheach_Bui_Bay",
+                                                   "Galway_Bay",
+                                                   "Tralee_Bay",
+                                                   "Portmagee")))
+
 # Get inversion genotypes
 all_inv_genos <- rbind(
   read.table("Analysis/chr4_inv_genotypes.txt",header=T,stringsAsFactors = F),
@@ -188,6 +204,10 @@ all_inv_genos <- rbind(
 # Get Chr6 nested inversion genotypes
 chr6_inv <- read.table("Analysis/inv6_subinversion_genotypes.txt",
                        header=T,stringsAsFactors=F)
+
+# Get NEXAR genotypes
+nexar_9 <- read.table("Analysis/chr9_inv_genotypes_NEXAR.txt",
+                      header=T,stringsAsFactors = F)
 
 # Get SNPs
 vcf <- read.vcfR("Variants/MI_2023_all_data_RECODED_SORTED_miss0.03.vcf")
@@ -235,15 +255,18 @@ pops_plot <- pops %>%
                crs=st_crs(All_Ireland))
 
 ### Now we analyse excess heterozygosity of the inversions themselves!
-
-  for(chr in paste0("Chr",c(4,6,9))){
+for(chr in paste0("Chr",c(4,6,9))){
   for(pop in pops$Population){
+    
+    if(chr!="Chr9" & pop %in% c("Beirtheach_Bui_Bay","Portmagee")){
+      next
+    }
     
     print(paste0(pop,": ",chr))
     
     # Get population specific genotype frequencies
-    obs <- all_inv_genos %>%
-      merge(.,inds) %>%
+    obs <- rbind(merge(all_inv_genos,inds),
+                 merge(nexar_9,inds_nexar)) %>%
       filter(Population==pop,Inversion==chr) %>%
       count(Genotype) %>% 
       pull(n)
@@ -279,8 +302,8 @@ pops_plot <- pops %>%
 
 # No evidence for heterokaryotype excess
 # Make a plot showing this
-  inv_h_excess <- all_inv_genos %>%
-    merge(.,inds) %>%
+inv_h_excess <- rbind(merge(all_inv_genos,inds),
+                        merge(nexar_9,inds_nexar)) %>%
     group_by(Population,Inversion) %>%
     dplyr::summarise(N1=sum(Genotype==1),
                      N0=sum(Genotype==0),
@@ -292,10 +315,27 @@ pops_plot <- pops %>%
     dplyr::select(Population,Inversion,Obs_H,Exp_H) %>%
     tidyr::pivot_longer(cols=ends_with("_H"),names_to="Value",values_to="Heterozygosity") %>%
     mutate(Significant=case_when(
-      (Population == "Galway_Bay" & Inversion == "Chr9") | 
+      (Population %in% c("Galway_Bay","Clew_Bay") & Inversion == "Chr9") | 
         (Population == "Cork_Harbour" & Inversion == "Chr6") ~ T,
       .default=F
-    )) %>%
+    ),
+    Population=factor(Population,
+                      levels=c("Lough_Swilly",
+                               "Clew_Bay",
+                               "Beirtheach_Bui_Bay",
+                               "Kilkieran_Bay",
+                               "Galway_Bay",
+                               "Tralee_Bay",
+                               "Portmagee",
+                               "Cork_Harbour"),
+                      labels=c("Lough_Swilly",
+                               "Clew_Bay",
+                               "Beirtheach_Bui_Bay",
+                               "Kilkieran_Bay",
+                               "Galway_Bay",
+                               "Tralee_Bay",
+                               "Portmagee",
+                               "Cork_Harbour"))) %>%
     ggplot(aes(x=Population,y=Heterozygosity,fill=Value)) + 
     geom_line(aes(group=Population)) +
     geom_point(size=2,aes(shape=Significant)) + 
@@ -323,8 +363,8 @@ for(chr in paste0("Chr",c(4,6,9))){
   print(chr)
   
   # Get population specific genotype frequencies
-  obs <- all_inv_genos %>%
-    merge(.,inds) %>%
+  obs <- rbind(merge(all_inv_genos,inds),
+               merge(nexar_9,inds_nexar)) %>%
     filter(Inversion==chr) %>%
     count(Genotype) %>% 
     pull(n)
@@ -446,7 +486,7 @@ print(paste0("As percentage = ",
       " %"))
 
 # Now do it for all populations
-for(pop in unique(pops$Code)){
+for(pop in unique(pops$Code)[-c(3,7)]){
   
   print(paste0("Pop ",pop))
   
@@ -516,7 +556,7 @@ chr4_plot <- base_map +
         plot.subtitle = element_text(hjust=0.5,size=8)) +
   labs(title="Chromosome 4",subtitle="NC_079167.1")
 
-## Chr 6
+## Chr 6, with nested inversion
 chr6_plot <- chr6_inv %>%
   merge(.,inds) %>%
   group_by(Population) %>%
@@ -526,7 +566,7 @@ chr6_plot <- chr6_inv %>%
                    Beta2=((2*sum(Genotype=="Beta2_Beta2"))+sum(Genotype=="Alpha_Beta2")+sum(Genotype=="Beta1_Beta2"))/Alleles) %>%
   merge(pops)
 
-chr6_plot <- base_map + 
+chr6_plot_nest <- base_map + 
   geom_pie_glyph(data=chr6_plot,
                  slices = c('Alpha','Beta1','Beta2'),
                  mapping=aes(x=tmp_Easting,y=tmp_Northing),
@@ -538,9 +578,29 @@ chr6_plot <- base_map +
         plot.subtitle = element_text(hjust=0.5,size=8)) +
   labs(title="Chromosome 6",subtitle="NC_079169.1")
 
-## Chr 9
-chr9_plot <- all_inv_genos %>% filter(Inversion=="Chr9") %>%
+## Chr 6, without nested inversion
+chr6_plot <- all_inv_genos %>% filter(Inversion=="Chr6") %>%
   merge(.,inds) %>%
+  group_by(Population) %>%
+  dplyr::summarise(Beta=sum(Genotype)/(2*n()),
+                   Alpha=1-Beta) %>% merge(pops)
+
+chr6_plot <- base_map + 
+  geom_pie_glyph(data=chr6_plot,
+                 slices = c('Alpha','Beta'),
+                 mapping=aes(x=tmp_Easting,y=tmp_Northing),
+                 radius = 0.3,colour="black") +
+  scale_fill_manual(values = c("gold","firebrick3"),
+                    labels=c(expression(alpha),expression(beta))) + 
+  theme(legend.title=element_blank(),
+        plot.title = element_text(hjust=0.5,size=10),
+        plot.subtitle = element_text(hjust=0.5,size=8)) +
+  labs(title="Chromosome 6",subtitle="NC_079169.1")
+
+## Chr 9
+chr9_plot <- rbind(merge(all_inv_genos,inds),
+                   merge(nexar_9,inds_nexar)) %>% 
+  filter(Inversion=="Chr9") %>%
   group_by(Population) %>%
   dplyr::summarise(Beta=sum(Genotype)/(2*n()),
                    Alpha=1-Beta) %>% merge(pops)
@@ -557,28 +617,19 @@ chr9_plot <- base_map +
         plot.subtitle = element_text(hjust=0.5,size=8)) +
   labs(title="Chromosome 9",subtitle="NC_079172.1")
 
-all_maps <- chr4_plot + chr6_plot + chr9_plot + 
+all_maps <- chr4_plot + chr6_plot_nest + chr9_plot + 
   plot_layout(ncol=1)
 
 png("Figures/all_inv_maps.png",res=300,width=3,height=9,units='in')
 plot(all_maps)
 dev.off()
 
-all_maps <- (chr4_plot + theme(legend.position="bottom")) + 
-  (chr6_plot + theme(legend.position="bottom")) + 
-  (chr9_plot + theme(legend.position="bottom")) + 
-  plot_layout(nrow=1)
+# Plot without nested inversion
 
-png("Figures/all_inv_maps2.png",res=300,width=9,height=3,units='in')
-plot(all_maps)
-dev.off()
-
-all_maps <- (chr4_plot) + 
-  (chr9_plot) + 
-  (chr6_plot) + 
+all_maps <- chr4_plot + chr6_plot + chr9_plot + 
   plot_layout(nrow=1,guides="collect")
 
-png("Figures/all_inv_maps4.png",res=300,width=9,height=3,units='in')
+png("Figures/all_inv_maps_nonest.png",res=300,width=9,height=3,units='in')
 plot(all_maps)
 dev.off()
 
@@ -785,6 +836,39 @@ all_inv_h_plot <- chr4_h_plot + chr6_h_plot + chr9_h_plot +
 png("Figures/all_inv_h_plot.png",res=300,width=9,height=7.5,units='in')
 plot(all_inv_h_plot)
 dev.off()
+
+### Are inversions correlated, i.e. in LD with one another
+# Make a fake VCF
+tmp <- readLines("Variants/MI_2023_filtered_no_inv.vcf")
+tmp <- tmp[1:(which(grepl("#CHROM",tmp)) - 1)]
+tmp <- tmp[!grepl("FORMAT|bcftools|INFO|source",tmp)]
+header <- c(tmp,'##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">')
+
+left_info <- data.frame(`#CHROM`=c(1,1,1),
+                        POS=1,
+                        ID=".",REF="A",ALT="T",QUAL=999,FILTER="PASS",INFO=".",FORMAT="GT")
+colnames(left_info)[1] <- "#CHROM"
+
+right_info <- all_inv_genos %>%
+  select(-Genotype) %>%
+  mutate(Genotype=case_when(
+    Allele_Identity=="Alpha_Alpha" ~ "0/0",
+    Allele_Identity=="Alpha_Beta" ~ "0/1",
+    Allele_Identity=="Beta_Beta" ~ "1/1",
+    .default="./."
+  ),
+  CHROM=gsub("CHR","",Inversion)) %>%
+  select(-Allele_Identity,-Inversion,Sample,CHROM,Genotype) %>%
+  tidyr::pivot_wider(names_from="Sample",values_from=Genotype)
+
+tail <- cbind(left_info,right_info) %>%
+  arrange(`#CHROM`)
+
+cat(header,file="Variants/header_tmp1",append=F,sep="\n")
+write.table(x = tail,file="Variants/tail_tmp1",quote=F,sep="\t",col.names=T,row.names=F)
+system("cat Variants/header_tmp1 Variants/tail_tmp1 > Variants/inversion_tmp.vcf ; rm Variants/*tmp1")
+
+# I ran vcftools --geno-r2 and all are in linkage equilibrium
 
 ### Analyse mutation load
 # We have a list of synonymous and nonsynonymous SNPs in the genome
@@ -1045,15 +1129,16 @@ write.table(pop_pn_ps,"Analysis/pn_ps_pop_bootstrapping.txt",
 
 } else {
   
-  pop_pn_ps <- read.table("Analysis/pn_ps_pop_bootstrapping.txt",
-                          header=T,stringsAsFactors=F)
+    pop_pn_ps <- read.table("Analysis/pn_ps_pop_bootstrapping.txt",
+                            header=T,stringsAsFactors=F)
   
 }
 
 # Check for any INF, caused by a case where there was no synonymous diversity in the sample
 # Rare but possible
 pop_pn_ps <- pop_pn_ps %>% filter(!is.infinite(PnPs),
-                                  !is.nan(PnPs))
+                                  !is.nan(PnPs),
+                                  !is.na(PnPs))
 
 # Plot
 bg_pnps <- pop_pn_ps %>% 
@@ -1306,6 +1391,29 @@ dev.off()
 
 # Also did this with the relative loads of b1 and b2, no significant relationship
 
+### Also plot this against heterozygosity, should show the same thing, I suppose?
+
+all_inv_h <- all_inv_genos %>%
+  mutate(Code=substring(Sample,1,1),
+         Het=ifelse(Allele_Identity %in% c("Alpha_Beta",
+                                           "Alpha_Beta1",
+                                           "Alpha_Beta2",
+                                           "Beta1_Beta2"),T,F)) %>%
+  group_by(Code,Inversion) %>%
+  dplyr::summarise(Het=sum(Het)/n()) %>%
+  merge(.,pops[,c("Code","Population")])
+
+all_inv_h %>% filter(Inversion != "Chr6") %>%
+  merge(pop_pnps_summ %>% 
+          filter(Genotype=="Beta_Beta") %>%
+          select(Inversion,Population,Mean) %>%
+          mutate(Inversion=paste0("Chr",Inversion))) %>%
+  ggplot(aes(x=Mean,y=Het)) + 
+  geom_point() + 
+  facet_wrap(~Inversion,scales="free_x")
+
+# Not really...
+
 ### Finally, find the genes which are inside the borders of the little inversion
 
 # Get genes
@@ -1350,3 +1458,118 @@ mini_onts <- merge(mini_onts,
 merge(mini_genes,mini_onts) %>% dplyr::select(-Ann_String) %>%
   write.table("Analysis/nested_inv_genes.txt",sep="\t",quote=F,
               col.names=T,row.names=F)
+
+### Analyse GC content inside inversions
+
+gc_ <- read.table("References/gc_out.txt",header=T,stringsAsFactors = F)
+gc_$GC <- (gc_$G + gc_$C) / (gc_$G + gc_$C + gc_$A + gc_$T)
+inv_bounds <- data.frame(Chromosome_ID=c(4,6,9),
+                         ymin=Inf,ymax=Inf,
+                         xmin=c(0,85810659,0),
+                         xmax=c(18527911,
+                                genome$Length[genome$Chromosome_ID==6],
+                                40951382))
+
+
+# Plot windowed GC content across the three chromosomes with shades for inversion
+gc_4 <- gc_ %>% 
+  merge(.,genome,by.x="chr",by.y="Contig_Name") %>%
+  filter(Chromosome_ID==4) %>%
+  ggplot(aes(x=start,y=GC)) + 
+  geom_line(colour="orange",linewidth=1.1) +
+  geom_vline(xintercept=18527911,
+             linetype="dashed") + 
+  coord_cartesian(xlim=c(18527911-5e5,
+                         18527911+5e5),
+                  ylim=c(0.27,0.45)) + 
+  theme_bw() + labs(subtitle="Chromosome 4")
+
+gc_6 <- gc_ %>% 
+  merge(.,genome,by.x="chr",by.y="Contig_Name") %>%
+  filter(Chromosome_ID==6) %>%
+  ggplot(aes(x=start,y=GC)) + 
+  geom_line(colour="orange",linewidth=1.1) +
+  geom_vline(xintercept=85810659,
+             linetype="dashed") + 
+  coord_cartesian(xlim=c(85810659-5e5,
+                         85810659+5e5),
+                  ylim=c(0.27,0.45)) + 
+  theme_bw() + labs(subtitle="Chromosome 6")
+
+gc_9 <- gc_ %>% 
+  merge(.,genome,by.x="chr",by.y="Contig_Name") %>%
+  filter(Chromosome_ID==9) %>%
+  ggplot(aes(x=start,y=GC)) + 
+  geom_line(colour="orange",linewidth=1.1) +
+  geom_vline(xintercept=40951382,
+             linetype="dashed") + 
+  coord_cartesian(xlim=c(40951382-5e5,
+                         40951382+5e5),
+                  ylim=c(0.27,0.45)) + 
+  theme_bw() + labs(subtitle="Chromosome 9")
+
+gc_4 + gc_6 + gc_9 + 
+  plot_layout(nrow=3)
+
+# Nothing in this, AT is not elevated at breakpoints,
+# which would be consistent with TEs facilitating inversions
+
+# GC inside and outside inversions
+
+# Positions of boundary SNPs for each inversion are
+# Chromosome 4: 18527911 (end of inversion)
+# Chromosome 6: 85810659 (beginning of inversion)
+# Chromosome 9: 40951382 (end of inversion)
+
+
+gc_ %>%
+  merge(.,genome,by.x="chr",by.y="Contig_Name") %>%
+  mutate(Location=case_when(
+    Chromosome_ID==4 & end < 18527911 ~ "Inside",
+    Chromosome_ID==6 & start > 85810659 ~ "Inside",
+    Chromosome_ID==9 & end < 40951382 ~ "Inside",
+    .default="Outside"
+  )) %>%
+  filter(Chromosome_ID %in% c(4,6,9),
+         !is.na(Location)) %>%
+  ggplot(aes(x=GC,fill=Location)) + 
+  geom_density(alpha=0.5) + 
+  facet_wrap(~Chromosome_ID,nrow=3) + 
+  coord_cartesian(xlim=c(0.275,0.425))
+
+gc_ %>%
+  merge(.,genome,by.x="chr",by.y="Contig_Name") %>%
+  mutate(Location=case_when(
+    Chromosome_ID==4 & end < 18527911 ~ "Inside",
+    Chromosome_ID==6 & start > 85810659 ~ "Inside",
+    Chromosome_ID==9 & end < 40951382 ~ "Inside",
+    .default="Outside"
+  )) %>%
+  filter(Chromosome_ID %in% c(4,6,9),
+         !is.na(Location)) %>%
+  ggplot(aes(x=GC,fill=Location,y=factor(Chromosome_ID))) + 
+  geom_boxplot(outlier.alpha=0) +
+  coord_cartesian(xlim=c(0.275,0.425)) + 
+  theme_bw()
+
+# Ever so slightly different, higher in 4 and 9, lower in 6
+# Inconclusive, but who says the same mechanisms drive each one?
+
+# Types of mutation in each one
+vcf@fix %>%
+  as.data.frame %>%
+  mutate(Mutation=paste0(REF,ALT),
+         Location=case_when(
+           CHROM==4 & POS <= 18527911 ~ "Inside4",
+           CHROM==6 & POS >= 85810659 ~ "Inside6",
+           CHROM==9 & POS <= 40951382 ~ "Inside9",
+           .default="Outside")) %>%
+  group_by(Location,Mutation) %>%
+  dplyr::summarise(Count=n()) %>%
+  ungroup %>%
+  group_by(Location) %>%
+  mutate(Prop=Count/sum(Count)) %>%
+  ggplot(aes(x=Mutation,fill=Location,group=Location,y=Prop)) + 
+  geom_col(position = "dodge")
+
+# Not very different... discard this hypothesis
