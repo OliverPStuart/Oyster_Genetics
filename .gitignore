@@ -10,3 +10,6 @@
 
 # Always exclude macOS metadata files
 *._*
+Variants/vcf2phylip/
+vcf2phylip/
+Scripts/.Rhistory
